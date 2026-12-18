@@ -31,9 +31,11 @@ No tester accounts: a private link is the whole onboarding. Reports are scoped t
 ## Capabilities and Constraints
 
 - Workspace: name, environment name, environment URL, private tester link.
-- Issue: title (required), details, reporter name, optional screenshot (PNG/JPEG/WebP, at most 3 MB after in-browser JPEG re-encoding), open or fixed.
-- Testers can see all issues in their workspace and their status; only admins can mark fixed.
-- Vercel request body limit 4.5 MB. No email notifications, no workspace deletion, no comments yet.
+- Issue: title (required), details, optional page link, reporter name, up to 5 screenshots (PNG/JPEG/WebP, each at most 3 MB after in-browser JPEG re-encoding, uploaded one per request), browser/OS/screen captured automatically.
+- Status: open, needs info, fixed (please check), fixed, won't fix. Priority: low, normal, urgent (admins only).
+- Testers see all issues in their workspace with their status, comment on them, and confirm or reject a fix waiting for their check. Only admins change status or priority; admins can change many at once, search, and export CSV.
+- Optional Slack/Discord webhook per project for new reports, tester replies and fix checks.
+- Vercel request body limit 4.5 MB. No email notifications.
 - Admin access is by secret key; each teammate gets their own key.
 
 ## Brand Commitments

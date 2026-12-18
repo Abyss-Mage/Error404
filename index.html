@@ -128,9 +128,14 @@
   .drop strong { color: var(--ink); }
   .drop:focus-within { outline: 2px solid var(--red-text); outline-offset: 2px; }
   .drop.over, .drop:hover { border-color: var(--red); background: #1a0e10; }
-  .preview { display: flex; align-items: center; gap: 12px; }
-  .preview img { width: 96px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+  .preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
   .preview:empty { display: none; }
+  .thumb { position: relative; margin: 0; }
+  .thumb img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #000; }
+  .thumb-remove { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid #3a3a40; border-radius: 99px; background: var(--raised); color: var(--ink); cursor: pointer; }
+  .thumb-remove .icon { width: 14px; height: 14px; }
+  @media (hover: hover) { .thumb-remove:hover { background: var(--red-deep); border-color: var(--red-deep); } }
+  @media (pointer: coarse) { .thumb-remove { width: 34px; height: 34px; } }
 
   /* Page layouts */
   .layout { max-width: 1200px; margin: 0 auto; padding: clamp(18px, 3vw, 32px) var(--gutter) calc(64px + env(safe-area-inset-bottom)); display: grid; gap: clamp(18px, 3vw, 32px); align-items: start; }
@@ -157,8 +162,64 @@
   .snag:first-child { border-top: 0; }
   .snag h3 { font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
   .snag .details { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 68ch; color: #d4d4d8; }
-  .snag .shot { display: inline-block; margin-top: 10px; border-radius: 8px; }
+  .shots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .snag .shot { display: block; border-radius: 8px; }
   .snag .shot img { display: block; max-width: min(100%, 360px); max-height: 220px; object-fit: contain; border-radius: 8px; border: 1px solid var(--line); background: #000; }
+  .shots.many .shot img { width: 132px; height: 88px; object-fit: cover; }
+  .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 4px; }
+  .badges:empty { display: none; }
+  .badges .kind { margin-bottom: 0; }
+  .pill, .prio { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 700; border: 1px solid #3a3a40; color: var(--ink-2); }
+  .pill.needs-info { color: #ffc861; border-color: rgb(255 200 97 / .45); }
+  .pill.check { color: var(--fixed); border-color: rgb(61 220 132 / .45); }
+  .prio.urgent { color: #fff; background: var(--red-deep); border-color: var(--red-deep); }
+  .urgent { box-shadow: inset 3px 0 0 var(--red); }
+  .page-link { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin-top: 6px; font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+  .page-link .icon { width: 15px; height: 15px; }
+  .meta.device { margin-top: 2px; }
+  .state.needs-info { color: #ffc861; }
+  .state.check, .state.fixed { color: var(--fixed); }
+  .state.wont-fix { color: var(--ink-2); }
+
+  /* Triage pickers, comment threads and the tester's fix check */
+  .triage { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .mini-select { min-height: 34px; padding: 0 30px 0 10px; border: 1px solid #3a3a40; border-radius: 8px; background: var(--raised); color: var(--ink); font: inherit; font-size: 13.5px; cursor: pointer; }
+  .mini-select:focus-visible { outline: 2px solid var(--red-text); outline-offset: 2px; }
+  .mini-select:disabled { opacity: .55; cursor: default; }
+  @media (pointer: coarse) { .mini-select { min-height: 40px; } }
+  .thread { margin-top: 10px; }
+  .thread summary { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; list-style: none; border-radius: 6px; }
+  .thread summary::-webkit-details-marker { display: none; }
+  .thread summary .icon { width: 16px; height: 16px; }
+  @media (hover: hover) { .thread summary:hover { color: var(--ink); } }
+  .thread[open] summary { color: var(--ink); }
+  .comments { list-style: none; margin: 8px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: grid; gap: 12px; max-width: 68ch; }
+  .comment-meta { font-size: 12.5px; color: var(--ink-2); }
+  .comment-meta strong { color: var(--ink); }
+  .comment.admin .comment-meta strong, .comment.agent .comment-meta strong { color: var(--red-text); }
+  .comment-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .comment-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 10px; max-width: 68ch; }
+  .comment-form textarea { min-height: 44px; }
+  .comment-form .error { grid-column: 1 / -1; grid-row: 2; }
+  .verify { display: grid; gap: 8px; margin-top: 12px; padding: 12px 14px; border: 1px solid rgb(61 220 132 / .35); border-radius: 10px; background: rgb(61 220 132 / .06); font-weight: 600; max-width: 68ch; }
+  .verify-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Search, tools and multi-select */
+  .list-head { align-items: center; }
+  .list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+  .search { flex: 0 1 240px; width: 240px !important; min-height: 36px !important; padding: 6px 12px !important; }
+  .bulk-bar { position: sticky; top: 8px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; margin-bottom: 12px; border-color: var(--red); }
+  .bulk-bar .btn.danger { margin-left: auto; }
+  .bulk-count { font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .snag:has(> .pick-wrap) { grid-template-columns: 100px minmax(0, 1fr) auto; }
+  .pick-wrap { display: inline-flex; align-items: center; gap: 10px; align-self: start; cursor: pointer; }
+  .snag:has(.pick:checked) { background: rgb(255 42 58 / .06); }
+  .edit-form .wide-field { grid-column: 1 / -1; }
+  @media (max-width: 600px) {
+    .list-tools { width: 100%; }
+    .search { flex: 1 1 100%; width: 100% !important; }
+    .snag .shots.many .shot img { width: 104px; height: 70px; }
+  }
   .meta { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
   .done h3 { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1.5px; }
   .done .details { color: var(--ink-2); }
@@ -167,8 +228,9 @@
   @media (max-width: 600px) {
     /* Number and status share the first line; the text gets the full width below. */
     .snag { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding: 16px; }
-    .snag > div { grid-column: 1 / -1; grid-row: 2; }
-    .snag .shot, .snag .shot img { width: 100%; max-width: none; }
+    .snag > .snag-body { grid-column: 1 / -1; grid-row: 2; }
+    .snag:has(> .pick-wrap) { grid-template-columns: minmax(0, 1fr) auto; }
+    .snag .shots:not(.many) .shot, .snag .shots:not(.many) .shot img { width: 100%; max-width: none; }
   }
 
   /* Error-code tag: a red block with the number; when fixed it glitches out, leaving a dashed outline. */
@@ -342,7 +404,9 @@
 const app = document.getElementById('app');
 const MAX_SHOT = 3 * 1024 * 1024; // Vercel rejects request bodies over 4.5 MB, and base64 adds a third
 const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+const MAX_SHOTS = 5; // per report, matches the server
 const fresh = new Set(); // ids that just landed, so they get the glitch-in motion once
+const threads = { open: new Set(), drafts: new Map() }; // open comment threads and unsent replies survive re-renders
 let focusRefresh = null; // the current page's refresh-on-focus handler, replaced when the view changes
 
 const ICONS = {
@@ -360,6 +424,10 @@ const ICONS = {
   bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
   bug: 'M9 7a3 3 0 0 1 6 0M8 9h8v6a4 4 0 0 1-8 0zM4 12h4M16 12h4M5 18l3-1.5M19 18l-3-1.5M5 7l3 2M19 7l-3 2',
   edit: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
+  chat: 'M4 5h16v11H9l-5 4z',
+  x: 'M6 6l12 12M18 6L6 18',
+  download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  select: 'M4 4h7v7H4zM13 7.5h7M4 13h7v7H4zM13 16.5h7M5.5 16.5l1.5 1.5 3-3',
 };
 
 function icon(name) {
@@ -404,8 +472,14 @@ function timeAgo(t) {
   return new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
 
-const ordered = (issues) => [...issues].sort((a, b) => a.done - b.done || b.createdAt - a.createdAt);
-const openCount = (issues) => issues.filter((i) => !i.done).length;
+const STATUS = { open: 'Open', 'needs-info': 'Needs info', check: 'Fixed, please check', fixed: 'Fixed', 'wont-fix': 'Won’t fix' };
+const PRIORITY = { urgent: 'Urgent', normal: 'Normal', low: 'Low' };
+const PRIORITY_RANK = { urgent: 0, normal: 1, low: 2 };
+const isClosed = (i) => i.status === 'fixed' || i.status === 'wont-fix';
+const ordered = (issues) => [...issues].sort((a, b) => isClosed(a) - isClosed(b) || PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority] || b.createdAt - a.createdAt);
+const openCount = (issues) => issues.filter((i) => !isClosed(i)).length;
+const timeEl = (t) => el('time', { dateTime: new Date(t).toISOString(), title: new Date(t).toLocaleString() }, timeAgo(t));
+const savedName = () => { try { return localStorage.getItem('reporter') || ''; } catch { return ''; } };
 
 async function copyText(text, button, label) {
   try { await navigator.clipboard.writeText(text); } catch { window.prompt('Copy this:', text); return; }
@@ -450,53 +524,150 @@ function envLink(w, className) {
 
 const isFeature = (i) => i.type === 'feature';
 
-function snagRow(issue, token, { onToggle, onDelete }) {
-  const li = el('li', { className: `snag${issue.done ? ' done' : ''}${isFeature(issue) ? ' feature' : ''}${fresh.has(issue.id) ? ' fresh' : ''}` });
+// Comment thread under a report. Admins and testers both reply here.
+function thread(issue, token, onChange, as) {
+  const n = issue.comments.length;
+  const d = el('details', { className: 'thread', open: threads.open.has(issue.id) },
+    el('summary', {}, icon('chat'), n ? `${n} comment${n === 1 ? '' : 's'}` : 'Comment'));
+  d.ontoggle = () => (d.open ? threads.open.add(issue.id) : threads.open.delete(issue.id));
+  const box = el('textarea', { maxLength: 2000, rows: 2, placeholder: 'Write a reply…', value: threads.drafts.get(issue.id) || '' });
+  box.setAttribute('aria-label', `Comment on #${issue.number}`);
+  box.oninput = () => threads.drafts.set(issue.id, box.value);
+  const error = el('p', { className: 'error', role: 'alert' });
+  const send = el('button', { type: 'submit', className: 'btn small' }, icon('send'), 'Send');
+  const form = el('form', { className: 'comment-form', onsubmit: async (e) => {
+    e.preventDefault();
+    error.textContent = '';
+    send.disabled = true;
+    try {
+      const { comment, status } = await api(`/api/workspaces/${token}/issues/${issue.id}/comments`, 'POST', { text: box.value, name: savedName(), as });
+      issue.comments.push(comment);
+      issue.status = status;
+      threads.drafts.delete(issue.id);
+      onChange();
+    } catch (err) {
+      error.textContent = err.message;
+      send.disabled = false;
+    }
+  } }, box, error, send);
+  box.onkeydown = (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) form.requestSubmit(); };
+  d.append(n ? el('ol', { className: 'comments' }, ...issue.comments.map((c) => el('li', { className: `comment ${c.role}` },
+    el('p', { className: 'comment-meta' }, el('strong', {}, c.author), ' · ', timeEl(c.at)),
+    el('p', { className: 'comment-text' }, c.text)))) : null, form);
+  return d;
+}
+
+// Admin-only: status and priority pickers. Native selects, so they work with keyboards and screen readers.
+function triage(issue, token, onChange, onError) {
+  const picker = (label, key, options) => {
+    const select = el('select', { className: 'mini-select', onchange: async () => {
+      select.disabled = true;
+      try {
+        Object.assign(issue, await api(`/api/workspaces/${token}/issues/${issue.id}`, 'PATCH', { [key]: select.value }));
+        onChange();
+      } catch (err) {
+        select.value = issue[key];
+        select.disabled = false;
+        onError(err);
+      }
+    } }, ...Object.entries(options).map(([value, text]) => el('option', { value, selected: issue[key] === value }, text)));
+    select.setAttribute('aria-label', `${label} of #${issue.number}`);
+    return select;
+  };
+  return el('div', { className: 'triage' }, picker('Status', 'status', STATUS), picker('Priority', 'priority', PRIORITY));
+}
+
+// Shown to the tester when a fix is waiting for them.
+function verifyBar(issue, token, onChange) {
+  const error = el('p', { className: 'error', role: 'alert' });
+  const answer = (works) => async () => {
+    error.textContent = '';
+    try {
+      Object.assign(issue, await api(`/api/workspaces/${token}/issues/${issue.id}/verify`, 'POST', { works, name: savedName(), as: 'tester' }));
+      onChange();
+    } catch (err) {
+      error.textContent = err.message;
+    }
+  };
+  return el('div', { className: 'verify' }, el('span', {}, 'The team says this is fixed. Does it work for you now?'),
+    el('div', { className: 'verify-actions' },
+      el('button', { type: 'button', className: 'btn small', onclick: answer(true) }, icon('check'), 'Works now'),
+      el('button', { type: 'button', className: 'btn quiet small', onclick: answer(false) }, 'Still broken')), error);
+}
+
+function snagRow(issue, token, { admin, onToggle, onDelete, onChange, onError, pick }) {
+  const closed = isClosed(issue);
+  const li = el('li', { className: `snag${closed ? ' done' : ''}${isFeature(issue) ? ' feature' : ''}${issue.priority === 'urgent' && !closed ? ' urgent' : ''}${fresh.has(issue.id) ? ' fresh' : ''}` });
   fresh.delete(issue.id);
-  const shotUrl = issue.shot && `/shots/${token}/${issue.shot}`;
-  const when = el('time', { dateTime: new Date(issue.createdAt).toISOString(), title: new Date(issue.createdAt).toLocaleString() }, timeAgo(issue.createdAt));
-  const fixedBy = issue.done && issue.doneBy ? ` · fixed by ${issue.doneBy}` : '';
+  const shotUrl = (name) => `/shots/${token}/${name}`;
+  const fixedBy = issue.doneBy && (issue.status === 'fixed' || issue.status === 'check') ? ` · fixed by ${issue.doneBy}` : issue.doneBy && issue.status === 'wont-fix' ? ` · closed by ${issue.doneBy}` : '';
   let end;
   if (onToggle) {
-    const box = el('input', { type: 'checkbox', className: 'peel', checked: issue.done, onchange: () => onToggle(issue, box, li) });
+    const box = el('input', { type: 'checkbox', className: 'peel', checked: issue.status === 'fixed', onchange: () => onToggle(issue, box, li) });
     box.setAttribute('aria-label', `Mark #${issue.number} “${issue.title}” as fixed`);
     end = el('label', { className: 'peel-wrap' }, box, 'Fixed');
   } else {
-    end = el('span', { className: 'state' }, icon(issue.done ? 'check' : 'circle'), issue.done ? 'Fixed' : 'Open');
+    end = el('span', { className: `state ${issue.status}` }, icon(closed || issue.status === 'check' ? 'check' : 'circle'), STATUS[issue.status]);
   }
   const remove = onDelete && el('button', { type: 'button', className: 'icon-btn', title: 'Delete', ariaLabel: `Delete #${issue.number} “${issue.title}”`, onclick: () => onDelete(issue) }, icon('trash'));
-  li.append(
-    el('span', { className: 'tag' }, el('span', { className: 'sr-only' }, isFeature(issue) ? 'Feature request ' : 'Problem '), `#${issue.number ?? '–'}`),
-    el('div', {},
-      isFeature(issue) ? el('span', { className: 'kind', ariaHidden: 'true' }, icon('bulb'), 'Feature request') : null,
+  const tag = el('span', { className: 'tag' }, el('span', { className: 'sr-only' }, isFeature(issue) ? 'Feature request ' : 'Problem '), `#${issue.number ?? '–'}`);
+  let lead = tag;
+  if (pick) {
+    const box = el('input', { type: 'checkbox', className: 'pick', checked: pick.picked.has(issue.id), onchange: () => pick.onPick(issue, box.checked) });
+    box.setAttribute('aria-label', `Select #${issue.number} “${issue.title}”`);
+    lead = el('label', { className: 'pick-wrap' }, box, tag);
+  }
+  const c = issue.context || {};
+  const device = admin && [c.browser, c.os, c.screen && `screen ${c.screen}`, c.viewport && `window ${c.viewport}`, c.language].filter(Boolean).join(' · ');
+  const pill = admin ? !['open', 'fixed'].includes(issue.status) && el('span', { className: `pill ${issue.status}` }, STATUS[issue.status]) : null;
+  li.append(lead,
+    el('div', { className: 'snag-body' },
+      el('div', { className: 'badges' },
+        isFeature(issue) ? el('span', { className: 'kind', ariaHidden: 'true' }, icon('bulb'), 'Feature request') : null,
+        admin && issue.priority !== 'normal' ? el('span', { className: `prio ${issue.priority}` }, PRIORITY[issue.priority]) : null,
+        pill),
       el('h3', {}, issue.title),
       issue.details ? el('p', { className: 'details' }, issue.details) : null,
-      shotUrl ? el('a', { className: 'shot', href: shotUrl, target: '_blank', rel: 'noopener' }, el('img', { src: shotUrl, alt: `Screenshot for #${issue.number}`, loading: 'lazy' })) : null,
-      el('p', { className: 'meta' }, `${issue.reporter || 'Anonymous'} · `, when, fixedBy)),
+      issue.page ? el('a', { className: 'page-link', href: issue.page, target: '_blank', rel: 'noopener noreferrer' }, icon('external'), issue.page.replace(/^https?:\/\//, '')) : null,
+      issue.shots.length ? el('div', { className: `shots${issue.shots.length > 1 ? ' many' : ''}` }, ...issue.shots.map((name, n) =>
+        el('a', { className: 'shot', href: shotUrl(name), target: '_blank', rel: 'noopener' },
+          el('img', { src: shotUrl(name), alt: `Screenshot ${n + 1} of ${issue.shots.length} for #${issue.number}`, loading: 'lazy' })))) : null,
+      el('p', { className: 'meta' }, `${issue.reporter || 'Anonymous'} · `, timeEl(issue.createdAt), fixedBy),
+      device ? el('p', { className: 'meta device' }, device) : null,
+      !admin && issue.status === 'check' ? verifyBar(issue, token, onChange) : null,
+      admin ? triage(issue, token, onChange, onError) : null,
+      thread(issue, token, onChange, admin ? 'admin' : 'tester')),
     el('div', { className: 'row-actions' }, end, remove));
   return li;
 }
 
-// Report list with type and status filter chips. `filter` ({ type, status }) is owned by the page.
-function problemList(issues, token, { filter, onFilter, emptyText, onToggle, onDelete }) {
-  const byType = { all: issues, bug: issues.filter((i) => !isFeature(i)), feature: issues.filter(isFeature) };
+// Report list with search, type and status filters. `filter` ({ q, type, status }) is owned by the page.
+function problemList(issues, token, { filter, onFilter, emptyText, tools, bulkBar, ...rowOptions }) {
+  const q = filter.q.trim().toLowerCase();
+  const found = q ? issues.filter((i) => `#${i.number} ${i.title} ${i.details} ${i.reporter} ${i.page}`.toLowerCase().includes(q)) : issues;
+  const byType = { all: found, bug: found.filter((i) => !isFeature(i)), feature: found.filter(isFeature) };
   const typed = byType[filter.type];
-  const byStatus = { all: typed, open: typed.filter((i) => !i.done), fixed: typed.filter((i) => i.done) };
-  const shown = byStatus[filter.status];
+  const byStatus = { all: typed, open: typed.filter((i) => !isClosed(i)), closed: typed.filter(isClosed) };
+  const shown = ordered(byStatus[filter.status]);
   const chips = (key, label, options) => el('div', { className: 'chips', role: 'group', ariaLabel: label }, el('span', { className: 'chips-label', ariaHidden: 'true' }, label), ...options.map(([value, text, count]) => {
     const b = el('button', { type: 'button', className: 'chip-btn', onclick: () => { filter[key] = value; onFilter(); } }, text, el('span', { className: 'n' }, String(count)));
     b.setAttribute('aria-pressed', filter[key] === value);
     return b;
   }));
+  // Re-rendering replaces the search box; keep the caret in it while typing.
+  const search = el('input', { type: 'search', className: 'search', placeholder: 'Search reports', value: filter.q, oninput: () => { filter.q = search.value; onFilter(); } });
+  search.setAttribute('aria-label', 'Search reports');
+  if (document.activeElement && document.activeElement.classList.contains('search')) queueMicrotask(() => { search.focus(); search.setSelectionRange(search.value.length, search.value.length); });
   const empty = (title, text) => el('div', { className: 'sheet empty' }, el('strong', {}, title), text);
   return [
-    el('div', { className: 'list-head' }, el('h2', {}, 'Reports')),
+    el('div', { className: 'list-head' }, el('h2', {}, 'Reports'), issues.length ? el('div', { className: 'list-tools' }, search, ...(tools || [])) : null),
     issues.length && el('div', { className: 'filters' },
-      chips('type', 'Type', [['all', 'All', issues.length], ['bug', 'Bugs', byType.bug.length], ['feature', 'Features', byType.feature.length]]),
-      chips('status', 'Status', [['all', 'All', typed.length], ['open', 'Open', byStatus.open.length], ['fixed', 'Fixed', byStatus.fixed.length]])),
+      chips('type', 'Type', [['all', 'All', found.length], ['bug', 'Bugs', byType.bug.length], ['feature', 'Features', byType.feature.length]]),
+      chips('status', 'Status', [['all', 'All', typed.length], ['open', 'Open', byStatus.open.length], ['closed', 'Closed', byStatus.closed.length]])),
+    bulkBar && bulkBar(shown),
     !issues.length ? empty('Nothing reported yet', emptyText)
-      : shown.length ? el('ul', { className: 'snags' }, ...ordered(shown).map((i) => snagRow(i, token, { onToggle, onDelete })))
-      : empty('Nothing here', 'No reports match these filters.'),
+      : shown.length ? el('ul', { className: 'snags' }, ...shown.map((i) => snagRow(i, token, rowOptions)))
+      : empty('Nothing here', q ? `No reports match “${filter.q}”.` : 'No reports match these filters.'),
   ].filter(Boolean);
 }
 
@@ -614,21 +785,22 @@ async function reporterView() {
   }
   let selected = data.projects[0] && data.projects[0].token;
   const current = () => data.projects.find((p) => p.token === selected);
-  let shot = null;
+  const shots = []; // { file, url, project, name }: name is set once uploaded to that project
 
   const [titleLabel, title] = field('What went wrong?', { required: true, maxLength: 200, placeholder: 'The Pay button does nothing' }, 'Required. One short line is enough.');
   const [detailsLabel, details] = field('More details', { tag: 'textarea', maxLength: 5000, placeholder: 'What page were you on? What did you tap or click? What did you expect?' }, 'Optional');
-  const [reporterLabel, reporter] = field('Your name', { maxLength: 100, autocomplete: 'name', value: localStorage.getItem('reporter') || '' }, 'Optional, so the team can thank you');
-  const file = el('input', { type: 'file', className: 'sr-only', accept: 'image/png,image/jpeg,image/webp' });
+  const [pageLabel, page] = field('Which page?', { type: 'url', inputMode: 'url', maxLength: 500 }, 'Optional. Paste the link from the address bar.');
+  const [reporterLabel, reporter] = field('Your name', { maxLength: 100, autocomplete: 'name', value: savedName() }, 'Optional, so the team can thank you');
+  const file = el('input', { type: 'file', className: 'sr-only', accept: 'image/png,image/jpeg,image/webp', multiple: true });
   const touch = matchMedia('(pointer: coarse)').matches;
-  const drop = el('label', { className: 'drop' }, icon('image'), el('strong', {}, 'Add a screenshot'),
-    el('span', {}, touch ? 'Tap to choose a photo or screenshot' : 'Drop it here, paste with Ctrl+V, or click to choose'), file);
+  const drop = el('label', { className: 'drop' }, icon('image'), el('strong', {}, 'Add screenshots'),
+    el('span', {}, touch ? `Tap to choose photos or screenshots, up to ${MAX_SHOTS}` : `Drop them here, paste with Ctrl+V, or click to choose. Up to ${MAX_SHOTS}.`), file);
   const preview = el('div', { className: 'preview' });
   const error = el('p', { className: 'error', role: 'alert' });
   const notice = el('p', { className: 'notice', role: 'status' });
   const submit = el('button', { type: 'submit', className: 'btn wide' }, icon('send'), 'Publish problem');
   const formTitle = el('h2', {}, 'Report a problem');
-  const filter = { type: 'all', status: 'all' };
+  const filter = { q: '', type: 'all', status: 'all' };
   // Problem or feature request: the switch rewrites the form's wording; the server stores the type.
   let kind = 'bug';
   const kindSwitch = el('div', { className: 'chips kind-switch', role: 'group', ariaLabel: 'What are you sending?' },
@@ -649,8 +821,8 @@ async function reporterView() {
   const list = el('section', { ariaLabel: 'Reported problems' });
 
   const onPaste = (e) => {
-    const image = [...(e.clipboardData?.files || [])].find((f) => f.type.startsWith('image/'));
-    if (image && document.body.contains(drop)) setShot(image);
+    const images = [...(e.clipboardData?.files || [])].filter((f) => f.type.startsWith('image/'));
+    if (images.length && document.body.contains(drop)) addShots(images);
   };
   const signOut = iconButton('logout', 'Sign out', { className: 'btn quiet small', ariaLabel: 'Sign out', onclick: async () => {
     document.removeEventListener('paste', onPaste);
@@ -666,24 +838,51 @@ async function reporterView() {
     return;
   }
 
-  async function setShot(next) {
+  async function addShots(files) {
     error.textContent = '';
-    if (next && next.size > MAX_SHOT) next = (await asJpeg(next).catch(() => null)) || next;
-    if (next && next.size > MAX_SHOT) { error.textContent = 'That screenshot is too big. Please use one under 3 MB.'; next = null; }
-    shot = next;
-    if (!shot) { file.value = ''; preview.replaceChildren(); return; }
-    preview.replaceChildren(
-      el('img', { src: URL.createObjectURL(shot), alt: 'Screenshot you added' }),
-      el('button', { type: 'button', className: 'btn quiet small', onclick: () => setShot(null) }, 'Remove'));
+    for (let next of files) {
+      if (!next.type.startsWith('image/')) continue;
+      if (shots.length >= MAX_SHOTS) { error.textContent = `You can add up to ${MAX_SHOTS} screenshots.`; break; }
+      if (next.size > MAX_SHOT) next = (await asJpeg(next).catch(() => null)) || next;
+      if (next.size > MAX_SHOT) { error.textContent = 'A screenshot was too big. Please use ones under 3 MB.'; continue; }
+      shots.push({ file: next, url: URL.createObjectURL(next) });
+    }
+    file.value = '';
+    renderShots();
   }
-  file.onchange = () => setShot(file.files[0] || null);
+  function removeShot(n) {
+    URL.revokeObjectURL(shots[n].url);
+    shots.splice(n, 1);
+    renderShots();
+    (preview.querySelectorAll('.thumb-remove')[n] || drop).focus();
+  }
+  function clearShots() {
+    shots.splice(0).forEach((s) => URL.revokeObjectURL(s.url));
+    renderShots();
+  }
+  function renderShots() {
+    drop.hidden = shots.length >= MAX_SHOTS;
+    preview.replaceChildren(...shots.map((s, n) => el('figure', { className: 'thumb' },
+      el('img', { src: s.url, alt: `Screenshot ${n + 1} you added` }),
+      el('button', { type: 'button', className: 'thumb-remove', ariaLabel: `Remove screenshot ${n + 1}`, onclick: () => removeShot(n) }, icon('x')))));
+  }
+  // Each screenshot goes up on its own; a retry or a second try reuses ones already uploaded to this project.
+  async function uploadShots(project, progress) {
+    for (const [n, s] of shots.entries()) {
+      if (s.project === project) continue;
+      progress(`Uploading screenshot ${n + 1} of ${shots.length}…`);
+      s.name = (await api('/api/reporter/shots', 'POST', { project, shot: await readAsBase64(s.file) })).name;
+      s.project = project;
+    }
+    return shots.map((s) => s.name);
+  }
+  file.onchange = () => addShots([...file.files]);
   drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
   drop.ondragleave = () => drop.classList.remove('over');
   drop.ondrop = (e) => {
     e.preventDefault();
     drop.classList.remove('over');
-    const image = [...e.dataTransfer.files].find((f) => f.type.startsWith('image/'));
-    if (image) setShot(image);
+    addShots([...e.dataTransfer.files]);
   };
   document.addEventListener('paste', onPaste);
 
@@ -695,6 +894,7 @@ async function reporterView() {
       actions: [envLink(p, 'btn quiet small'), signOut],
     }));
     const many = data.projects.length > 1;
+    page.placeholder = `${p.envUrl.replace(/\/$/, '')}/…`;
     applyKind();
     switcher.hidden = !many;
     switcher.replaceChildren(el('ul', { className: 'ws-list' }, ...data.projects.map((x) => navButton({
@@ -702,7 +902,8 @@ async function reporterView() {
       onclick: () => { selected = x.token; notice.textContent = ''; render(); },
     }))));
     revealSelected(switcher.firstChild);
-    list.replaceChildren(...problemList(p.issues, p.token, { filter, onFilter: render, emptyText: 'Problems and requests you send will appear here with their number.' }));
+    list.replaceChildren(...problemList(p.issues, p.token, { filter, onFilter: render, onChange: render, onError: (err) => { error.textContent = err.message; },
+      emptyText: 'Problems and requests you send will appear here with their number.' }));
   }
 
   async function refresh() {
@@ -716,21 +917,26 @@ async function reporterView() {
     e.preventDefault();
     error.textContent = notice.textContent = '';
     submit.disabled = true;
+    const label = submit.lastChild.textContent;
     try {
-      if (!data.client) localStorage.setItem('reporter', reporter.value);
-      const issue = await api('/api/reporter/issues', 'POST', { project: selected, type: kind, title: title.value, details: details.value, reporter: reporter.value, shot: shot && await readAsBase64(shot) });
+      if (!data.client) try { localStorage.setItem('reporter', reporter.value); } catch {}
+      const names = await uploadShots(selected, (text) => { submit.lastChild.textContent = text; });
+      submit.lastChild.textContent = 'Sending…';
+      const context = { screen: `${screen.width}×${screen.height}`, viewport: `${innerWidth}×${innerHeight}`, language: navigator.language, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone };
+      const issue = await api('/api/reporter/issues', 'POST', { project: selected, type: kind, title: title.value, details: details.value, page: page.value, reporter: reporter.value, shots: names, context });
       fresh.add(issue.id);
-      title.value = details.value = '';
-      await setShot(null);
+      title.value = details.value = page.value = '';
+      clearShots();
       notice.replaceChildren(icon('check'), `Thanks! Your ${kind === 'feature' ? 'request' : 'problem'} is #${issue.number} on the list.`);
       await refresh();
     } catch (err) {
       if (err.status === 401) return reporterLogin();
       error.textContent = err.message;
     }
+    submit.lastChild.textContent = label;
     submit.disabled = false;
-  } }, formTitle, kindSwitch, titleLabel, detailsLabel, data.client ? null : reporterLabel, // client keys are signed with the client's name
-    el('div', { className: 'field' }, el('span', { className: 'label' }, 'Screenshot'), el('span', { className: 'hint' }, 'Optional'), drop, preview),
+  } }, formTitle, kindSwitch, titleLabel, detailsLabel, pageLabel, data.client ? null : reporterLabel, // client keys are signed with the client's name
+    el('div', { className: 'field' }, el('span', { className: 'label' }, 'Screenshots'), el('span', { className: 'hint' }, 'Optional'), drop, preview),
     error, submit, notice);
   notice.style.marginTop = '14px';
 
@@ -754,7 +960,8 @@ async function adminView() {
   let { workspaces, clients } = data;
   let sel = { kind: 'project', id: workspaces[0] && workspaces[0].token };
   let editing = false;
-  const filter = { type: 'all', status: 'all' };
+  const filter = { q: '', type: 'all', status: 'all' };
+  const bulk = { on: false, picked: new Set() }; // multi-select mode on the report list
 
   // Every delete asks first and says what goes with it; none of them can be undone.
   async function destroy(question, url, afterDelete) {
@@ -776,7 +983,8 @@ async function adminView() {
   status.style.marginBottom = '12px';
   const project = () => sel.kind === 'project' && workspaces.find((w) => w.token === sel.id);
   const client = () => sel.kind === 'client' && clients.find((c) => c.id === sel.id);
-  const select = (kind, id) => { sel = { kind, id }; editing = false; status.textContent = ''; render(); };
+  const select = (kind, id) => { sel = { kind, id }; editing = false; bulk.on = false; bulk.picked.clear(); status.textContent = ''; render(); };
+  const showError = (err) => { status.textContent = err.status === 401 ? 'You’ve been signed out. Reload to sign in again.' : err.message; };
 
   function createForm(summary, fields, button, submitTo) {
     const error = el('p', { className: 'error', role: 'alert' });
@@ -817,20 +1025,78 @@ async function adminView() {
 
   async function toggle(issue, box, li) {
     const done = box.checked;
+    const was = issue.status;
     li.classList.toggle('done', done);
     li.classList.remove('peeled', 'stuck');
     void li.offsetWidth; // restart the animation if toggled twice quickly
     li.classList.add(done ? 'peeled' : 'stuck');
     status.textContent = '';
     try {
-      Object.assign(issue, await api(`/api/workspaces/${sel.id}/issues/${issue.id}`, 'PATCH', { done }));
+      Object.assign(issue, await api(`/api/workspaces/${sel.id}/issues/${issue.id}`, 'PATCH', { status: done ? 'fixed' : 'open' }));
       renderNav();
+      li.querySelectorAll('.mini-select')[0].value = issue.status;
+      if (!['open', 'fixed'].includes(was)) setTimeout(render, 420); // drop the old status pill once the glitch has played
     } catch (err) {
       box.checked = !done;
       li.classList.toggle('done', !done);
       li.classList.remove('peeled', 'stuck');
-      status.textContent = err.status === 401 ? 'You’ve been signed out. Reload to sign in again.' : err.message;
+      showError(err);
     }
+  }
+
+  // One change for every selected report; a failure leaves them all as they were.
+  async function bulkChange(w, change) {
+    status.textContent = '';
+    try {
+      await api(`/api/workspaces/${w.token}/issues`, 'PATCH', { ids: [...bulk.picked], ...change });
+      await refresh();
+    } catch (err) {
+      showError(err);
+    }
+  }
+
+  function bulkBar(w, shown) {
+    if (!bulk.on) return null;
+    const picked = shown.filter((i) => bulk.picked.has(i.id));
+    const menu = (label, options, onPick) => {
+      const select = el('select', { className: 'mini-select', disabled: !picked.length, onchange: () => { const v = select.value; select.value = ''; onPick(v); } },
+        el('option', { value: '' }, label), ...Object.entries(options).map(([value, text]) => el('option', { value }, text)));
+      select.setAttribute('aria-label', label);
+      return select;
+    };
+    const allPicked = shown.length && picked.length === shown.length;
+    return el('div', { className: 'bulk-bar sheet', role: 'toolbar', ariaLabel: 'Change selected reports' },
+      el('strong', { className: 'bulk-count', role: 'status' }, `${picked.length} selected`),
+      el('button', { type: 'button', className: 'btn quiet small', onclick: () => {
+        shown.forEach((i) => (allPicked ? bulk.picked.delete(i.id) : bulk.picked.add(i.id)));
+        render();
+      } }, allPicked ? 'Select none' : `Select all ${shown.length}`),
+      menu('Set status…', STATUS, (status) => bulkChange(w, { status })),
+      menu('Set priority…', PRIORITY, (priority) => bulkChange(w, { priority })),
+      el('button', { type: 'button', className: 'btn danger small', disabled: !picked.length, onclick: async () => {
+        if (!confirm(`Delete ${picked.length} report${picked.length === 1 ? '' : 's'}?\n\nTheir screenshots and comments are deleted too. This can't be undone.`)) return;
+        const results = await Promise.allSettled(picked.map((i) => api(`/api/workspaces/${w.token}/issues/${i.id}`, 'DELETE')));
+        const failed = results.filter((r) => r.status === 'rejected').length;
+        bulk.picked.clear();
+        await refresh().catch(() => {});
+        if (failed) status.textContent = `${failed} report${failed === 1 ? '' : 's'} couldn’t be deleted. Try again.`;
+      } }, icon('trash'), 'Delete'));
+  }
+
+  // CSV of the project's reports. Cells starting with = + - @ are prefixed so spreadsheets don't run them as formulas.
+  function exportCsv(w) {
+    const cell = (v) => {
+      let s = String(v ?? '');
+      if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const head = ['Number', 'Type', 'Status', 'Priority', 'Title', 'Details', 'Page', 'Reporter', 'Reported', 'Fixed or closed by', 'Browser', 'OS', 'Screen', 'Screenshots', 'Comments'];
+    const rows = [...w.issues].sort((a, b) => a.number - b.number).map((i) => [i.number, isFeature(i) ? 'Feature request' : 'Bug', STATUS[i.status], PRIORITY[i.priority],
+      i.title, i.details, i.page, i.reporter, new Date(i.createdAt).toISOString(), i.doneBy, i.context?.browser, i.context?.os, i.context?.screen, i.shots.length, i.comments.length]);
+    const csv = [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n');
+    const a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' })), download: `${w.name.replace(/[^\w-]+/g, '-')}-reports.csv` });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
   function renderNav() {
@@ -917,6 +1183,9 @@ async function adminView() {
     const [el2, env] = field('Environment', { required: true, maxLength: 50, value: w.envName });
     env.setAttribute('list', 'envs');
     const [ul, url] = field('Environment URL', { type: 'url', required: true, value: w.envUrl, inputMode: 'url' });
+    const [hl, hook] = field('Alerts webhook', { type: 'url', value: w.webhookUrl || '', inputMode: 'url', placeholder: 'https://hooks.slack.com/services/…' },
+      'Optional. A Slack or Discord webhook URL. New reports, tester replies and fix checks are posted there. Treat it like a password.');
+    hl.classList.add('wide-field');
     const error = el('p', { className: 'error', role: 'alert' });
     error.style.marginBottom = '12px';
     const cancel = () => { editing = false; render(); };
@@ -924,13 +1193,13 @@ async function adminView() {
       e.preventDefault();
       error.textContent = '';
       try {
-        Object.assign(w, await api(`/api/workspaces/${w.token}`, 'PATCH', { name: n.value, envName: env.value, envUrl: url.value }));
+        Object.assign(w, await api(`/api/workspaces/${w.token}`, 'PATCH', { name: n.value, envName: env.value, envUrl: url.value, webhookUrl: hook.value }));
         cancel();
       } catch (err) {
         error.textContent = err.message;
       }
     }, onkeydown: (e) => { if (e.key === 'Escape') cancel(); } },
-      el('h2', {}, 'Edit project'), el('div', { className: 'fields' }, nl, el2, ul), error,
+      el('h2', {}, 'Edit project'), el('div', { className: 'fields' }, nl, el2, ul, hl), error,
       el('div', { className: 'form-actions' }, el('button', { type: 'submit', className: 'btn' }, 'Save changes'), el('button', { type: 'button', className: 'btn quiet', onclick: cancel }, 'Cancel'),
         el('button', { type: 'button', className: 'btn danger', onclick: () => destroy(
           `Delete “${w.name}”?\n\nThis permanently removes its ${w.issues.length} report${w.issues.length === 1 ? '' : 's'} and their screenshots, its project key and agent token, and removes it from any clients. This can't be undone.`,
@@ -955,9 +1224,15 @@ async function adminView() {
       agentPanel(w),
       status,
       ...problemList(w.issues, w.token, {
-        filter, onFilter: render, onToggle: toggle,
-        onDelete: (i) => destroy(`Delete #${i.number} “${i.title}”?\n\nIts screenshot is deleted too. This can't be undone.`, `/api/workspaces/${w.token}/issues/${i.id}`),
-        emptyText: 'Send the project key to your testers. New reports show up here, newest first.',
+        filter, onFilter: render, onToggle: toggle, admin: true, onChange: () => { renderNav(); render(); }, onError: showError,
+        onDelete: (i) => destroy(`Delete #${i.number} “${i.title}”?\n\nIts screenshots and comments are deleted too. This can't be undone.`, `/api/workspaces/${w.token}/issues/${i.id}`),
+        emptyText: 'Send the project key to your testers. New reports show up here, urgent first, then newest.',
+        pick: bulk.on && { picked: bulk.picked, onPick: (i, on) => { if (on) bulk.picked.add(i.id); else bulk.picked.delete(i.id); render(); } },
+        bulkBar: (shown) => bulkBar(w, shown),
+        tools: [
+          el('button', { type: 'button', className: 'btn quiet small', ariaPressed: String(bulk.on), onclick: () => { bulk.on = !bulk.on; bulk.picked.clear(); render(); } }, icon('select'), bulk.on ? 'Done' : 'Select'),
+          el('button', { type: 'button', className: 'btn quiet small', onclick: () => exportCsv(w) }, icon('download'), 'Export CSV'),
+        ],
       }));
   }
 
@@ -1010,6 +1285,8 @@ async function adminView() {
 
   async function refresh() {
     ({ workspaces, clients } = await api('/api/workspaces'));
+    const ids = new Set(project() ? project().issues.map((i) => i.id) : []);
+    bulk.picked.forEach((id) => ids.has(id) || bulk.picked.delete(id)); // forget deleted reports
     render();
   }
 
@@ -1027,7 +1304,7 @@ async function adminView() {
       main));
   render();
   // Don't refresh under someone's unsaved edits.
-  onFocusRefresh(() => (editing || sel.kind === 'client' ? Promise.resolve() : refresh()));
+  onFocusRefresh(() => (editing || sel.kind === 'client' || document.activeElement?.closest('.comment-form') ? Promise.resolve() : refresh()));
 }
 
 if (location.pathname === '/admin') adminView();
