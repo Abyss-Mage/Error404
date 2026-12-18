@@ -8,78 +8,115 @@
 <meta name="theme-color" content="#000000">
 <title>Error404</title>
 <style>
+  /* Error404 · true-black flat: surfaces step up in lightness instead of borders and shadows; red is the only accent.
+     Every colour, size and duration below comes from these tokens. */
   :root {
+    --black: #030304;
+    --white: #fbfbfc;
     --wall: #0b0b0c;
+    --well: #0f0f11;
     --sheet: #151517;
     --raised: #1d1d20;
-    --well: #0f0f11;
-    --ink: #f2f2f3;
-    --ink-2: #a6a6ad;
+    --raised-2: #26262a;
     --line: #2a2a2f;
+    --edge: #3a3a40;
     --field: #6e6e76;
+    --control: #8a8a93;
+    --ink: #f2f2f3;
+    --ink-body: #d4d4d8;
+    --ink-2: #a6a6ad;
     --red: #ff2a3a;
     --red-text: #ff5a66;
     --red-deep: #d1121f;
     --red-deep-hover: #b30f1b;
+    --red-dark: #7a0710;
+    --red-tint: rgb(255 42 58 / .14);
+    --red-wash: rgb(255 42 58 / .07);
+    --red-ring: rgb(255 42 58 / .28);
+    --red-edge: rgb(255 42 58 / .45);
+    --red-select: rgb(255 42 58 / .42);
+    --red-drop: #1a0e10;
     --fixed: #3ddc84;
-    --ease-out: cubic-bezier(.23, 1, .32, 1);
-    --shadow: 0 14px 34px -18px rgb(0 0 0 / .9);
-    --gutter: clamp(14px, 4vw, 28px);
+    --fixed-wash: rgb(61 220 132 / .07);
+    --fixed-edge: rgb(61 220 132 / .4);
+    --amber: #ffc861;
+    --amber-edge: rgb(255 200 97 / .45);
+    --highlight: rgb(255 255 255 / .55);
+    --scrim: rgb(3 3 4 / .72);
+    --toast-shadow: 0 16px 40px -12px rgb(3 3 4 / .9);
+    --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    --text-display: 34px;
+    --text-headline: 28px;
+    --text-title: 18px;
+    --text-title-sm: 16px;
+    --text-body: 15px;
+    --text-label: 14px;
+    --text-meta: 13px;
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+    --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+    --dur-micro: 160ms;
+    --dur-short: 220ms;
+    --dur-drawer: 320ms;
+    --gutter: clamp(16px, 4vw, 32px);
+    --page-max: 1440px;
     color-scheme: dark;
-    scrollbar-color: #3a3a40 var(--wall);
+    scrollbar-color: var(--edge) var(--wall);
   }
   * { box-sizing: border-box; }
-  html { background: var(--wall); -webkit-text-size-adjust: 100%; }
-  body { margin: 0; min-height: 100dvh; color: var(--ink); font: 15px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; caret-color: var(--red); -webkit-font-smoothing: antialiased; }
-  ::selection { background: rgb(255 42 58 / .42); color: #fff; }
-  h1, h2, h3, p { margin: 0; }
-  h1, h2, h3 { line-height: 1.2; text-wrap: balance; letter-spacing: -0.01em; }
+  html { background: var(--wall); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body { margin: 0; min-height: 100dvh; overflow-x: clip; background: var(--wall); color: var(--ink); font: var(--text-body)/1.55 var(--sans); caret-color: var(--red); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--red-select); color: var(--white); }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  h1, h2, h3 { line-height: 1.2; text-wrap: balance; letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; }
   a { color: var(--red-text); text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--red-text); outline-offset: 2px; }
   img { max-width: 100%; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Logo: mark + wordmark; the wordmark glitches for a split second every few seconds. */
-  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-  .logo .mark { width: 30px; height: 30px; flex: none; }
+  /* Logo: the wordmark glitches once when the page opens and again while hovered. */
+  .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+  .logo .mark { width: 32px; height: 32px; flex: none; }
   .wordmark { position: relative; display: inline-block; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .wordmark b { color: var(--red); font-weight: inherit; }
   .wordmark::before, .wordmark::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-  .wordmark::before { color: var(--red); animation: glitch-a 5s steps(1, end) infinite; }
-  .wordmark::after { color: #fff; animation: glitch-b 5s steps(1, end) infinite; }
-  .logo:hover .wordmark::before, .logo:hover .wordmark::after { animation-duration: .6s; }
+  .wordmark::before { color: var(--red); animation: glitch-a 700ms steps(1, end) 300ms 1; }
+  .wordmark::after { color: var(--white); animation: glitch-b 700ms steps(1, end) 300ms 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .logo:hover .wordmark::before { animation: glitch-a 600ms steps(1, end) infinite; }
+    .logo:hover .wordmark::after { animation: glitch-b 600ms steps(1, end) infinite; }
+  }
   .logo.big .mark { width: 44px; height: 44px; }
-  .logo.big .wordmark { font-size: 28px; }
+  .logo.big .wordmark { font-size: var(--text-headline); }
   @keyframes glitch-a {
-    0%, 90%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
-    91% { opacity: 1; transform: translate(-3px, 0); clip-path: inset(8% 0 58% 0); }
-    93% { opacity: 1; transform: translate(4px, 0); clip-path: inset(62% 0 6% 0); }
-    95% { opacity: 1; transform: translate(-2px, 0); clip-path: inset(34% 0 40% 0); }
-    97% { opacity: 0; }
+    0%, 60%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+    64% { opacity: 1; transform: translate(-3px, 0); clip-path: inset(8% 0 58% 0); }
+    72% { opacity: 1; transform: translate(4px, 0); clip-path: inset(62% 0 6% 0); }
+    80% { opacity: 1; transform: translate(-2px, 0); clip-path: inset(34% 0 40% 0); }
+    88% { opacity: 0; }
   }
   @keyframes glitch-b {
-    0%, 91%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
-    92% { opacity: .85; transform: translate(3px, 0); clip-path: inset(48% 0 30% 0); }
-    94% { opacity: .85; transform: translate(-4px, 0); clip-path: inset(12% 0 70% 0); }
-    96% { opacity: 0; }
+    0%, 68%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+    70% { opacity: .85; transform: translate(3px, 0); clip-path: inset(48% 0 30% 0); }
+    78% { opacity: .85; transform: translate(-4px, 0); clip-path: inset(12% 0 70% 0); }
+    86% { opacity: 0; }
   }
 
   /* Header: brand | title | actions on wide screens; brand + actions, then title, on phones. */
-  .band { background: #000; border-bottom: 2px solid var(--red); padding-top: env(safe-area-inset-top); }
-  .band-inner { max-width: 1200px; margin: 0 auto; padding: 14px var(--gutter); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand title actions"; align-items: center; gap: 10px 20px; }
+  .band { background: var(--black); border-bottom: 2px solid var(--red); padding-top: env(safe-area-inset-top); color: var(--ink); }
+  .band-inner { max-width: var(--page-max); margin: 0 auto; padding: 12px var(--gutter); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand title actions"; align-items: center; gap: 8px 24px; }
   .band .brand { grid-area: brand; }
-  .band .title { grid-area: title; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; padding-left: 20px; border-left: 1px solid var(--line); }
+  .band .title { grid-area: title; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
   .band .title:empty { display: none; }
-  .band h1 { font-size: clamp(19px, 2.4vw, 26px); font-weight: 750; overflow-wrap: anywhere; }
+  .band h1 { font-size: var(--text-title); font-weight: 750; overflow-wrap: anywhere; }
   .band .actions { grid-area: actions; display: flex; align-items: center; gap: 8px 12px; }
-  .who { font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+  .who { font-size: var(--text-label); color: var(--ink-2); white-space: nowrap; }
   .who strong { color: var(--ink); }
-  .chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: rgb(255 42 58 / .14); color: var(--red-text); white-space: nowrap; }
+  .chip { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 99px; font-size: var(--text-meta); font-weight: 700; background: var(--red-tint); color: var(--red-text); white-space: nowrap; }
   @media (max-width: 720px) {
     .band-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand actions" "title title"; }
-    .band .title { padding-left: 0; border-left: 0; }
   }
   @media (max-width: 520px) {
     /* Header buttons become icon-only; their text stays for screen readers. */
@@ -87,58 +124,64 @@
     .band .btn.small { width: 40px; padding: 0; }
     .who { display: none; }
     .logo .wordmark { font-size: 17px; }
-    .logo .mark { width: 26px; height: 26px; }
+    .logo .mark { width: 28px; height: 28px; }
   }
 
-  /* Buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent; background: var(--red-deep); color: #fff; font: inherit; font-weight: 650; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
-  .btn:active { transform: scale(.97); }
-  .btn:disabled { opacity: .55; cursor: default; transform: none; }
-  .btn.quiet { background: var(--raised); color: var(--ink); border-color: #3a3a40; }
-  .btn.small { min-height: 36px; padding: 0 12px; font-size: 14px; }
+  /* Buttons. Every pressable thing answers a press with a slight scale. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent; background: var(--red-deep); color: var(--white); font: inherit; font-weight: 650; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) ease, border-color var(--dur-micro) ease; }
+  .btn:disabled { background: var(--raised); border-color: var(--line); color: var(--ink-2); cursor: not-allowed; }
+  .btn.quiet { background: var(--raised); color: var(--ink); }
+  .btn.small { min-height: 36px; padding: 0 12px; font-size: var(--text-label); }
   .btn.wide { width: 100%; }
-  @media (hover: hover) {
+  .btn:not(:disabled):active, .chip-btn:active, .tab:active, .ws:active, .icon-btn:active, .thumb-remove:active, .need:active, .toast-undo:active { transform: scale(.97); }
+  .chip-btn, .tab, .ws, .icon-btn, .thumb-remove, .need, .toast-undo { transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) ease, border-color var(--dur-micro) ease, color var(--dur-micro) ease; }
+  @media (hover: hover) and (pointer: fine) {
     .btn:not(:disabled):hover { background: var(--red-deep-hover); }
-    .btn.quiet:not(:disabled):hover { background: #26262a; border-color: var(--field); }
+    .btn.quiet:not(:disabled):hover { background: var(--raised-2); }
   }
   @media (pointer: coarse) {
-    .btn { min-height: 46px; }
+    .btn { min-height: 44px; }
     .btn.small { min-height: 40px; }
   }
+  .btn.danger { background: transparent; color: var(--red-text); border-color: var(--red-edge); }
+  @media (hover: hover) and (pointer: fine) { .btn.danger:not(:disabled):hover { background: var(--red-wash); border-color: var(--red); } }
 
-  /* Sheets and fields */
-  .sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
-  .field { display: grid; gap: 6px; margin-bottom: 18px; }
-  .label { font-weight: 600; font-size: 14px; }
-  .hint { font-size: 13px; color: var(--ink-2); }
-  input:not([type=checkbox]):not([type=file]), textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--field); border-radius: 8px; background: var(--well); color: var(--ink); font: inherit; transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
-  input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgb(255 42 58 / .25); }
-  textarea { min-height: 110px; resize: vertical; }
-  ::placeholder { color: #8a8a93; }
+  /* Surfaces and fields. Fields keep their edges: they are controls, not decoration. */
+  .sheet { background: var(--sheet); border-radius: 12px; }
+  .field { display: grid; gap: 4px; margin-bottom: 20px; }
+  .label { font-weight: 600; font-size: var(--text-label); }
+  .hint { font-size: var(--text-meta); color: var(--ink-2); }
+  input:not([type=checkbox]):not([type=file]), textarea { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--field); border-radius: 8px; background: var(--well); color: var(--ink); font: inherit; }
+  input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-ring); }
+  textarea { min-height: 112px; resize: vertical; }
+  ::placeholder { color: var(--control); }
   @media (max-width: 640px) {
     /* 16px stops iOS from zooming into fields on focus. */
     input:not([type=checkbox]):not([type=file]), textarea { font-size: 16px; }
   }
-  .error { color: var(--red-text); font-size: 14px; font-weight: 600; }
-  .notice { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--fixed); font-weight: 600; }
+  .error { color: var(--red-text); font-size: var(--text-label); font-weight: 600; }
+  .notice { display: flex; gap: 8px; align-items: flex-start; margin-top: 16px; font-size: var(--text-label); color: var(--fixed); font-weight: 600; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+  @starting-style { .notice { opacity: 0; transform: translateY(4px); } }
   .error:empty, .notice:empty { display: none; }
 
-  /* Screenshot drop zone */
-  .drop { display: grid; justify-items: center; gap: 4px; padding: 18px 14px; border: 1.5px dashed var(--field); border-radius: 10px; background: #101012; color: var(--ink-2); text-align: center; font-size: 14px; cursor: pointer; transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+  /* Screenshot drop zone and the thumbnails waiting to be sent */
+  .drop { display: grid; justify-items: center; gap: 4px; padding: 20px 16px; border: 1.5px dashed var(--field); border-radius: 12px; background: var(--well); color: var(--ink-2); text-align: center; font-size: var(--text-label); cursor: pointer; transition: border-color var(--dur-micro) ease, background-color var(--dur-micro) ease; }
   .drop strong { color: var(--ink); }
   .drop:focus-within { outline: 2px solid var(--red-text); outline-offset: 2px; }
-  .drop.over, .drop:hover { border-color: var(--red); background: #1a0e10; }
-  .preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+  .drop.over { border-color: var(--red); background: var(--red-drop); }
+  @media (hover: hover) and (pointer: fine) { .drop:hover { border-color: var(--red); background: var(--red-drop); } }
+  .preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; margin-top: 4px; }
   .preview:empty { display: none; }
-  .thumb { position: relative; margin: 0; }
-  .thumb img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #000; }
-  .thumb-remove { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid #3a3a40; border-radius: 99px; background: var(--raised); color: var(--ink); cursor: pointer; }
+  .thumb { position: relative; margin: 0; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+  @starting-style { .thumb { opacity: 0; transform: scale(.96); } }
+  .thumb img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; background: var(--black); }
+  .thumb-remove { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 99px; background: var(--raised-2); color: var(--ink); cursor: pointer; }
   .thumb-remove .icon { width: 14px; height: 14px; }
-  @media (hover: hover) { .thumb-remove:hover { background: var(--red-deep); border-color: var(--red-deep); } }
-  @media (pointer: coarse) { .thumb-remove { width: 34px; height: 34px; } }
+  @media (hover: hover) and (pointer: fine) { .thumb-remove:hover { background: var(--red-deep); } }
+  @media (pointer: coarse) { .thumb-remove { width: 36px; height: 36px; } }
 
   /* Page layouts */
-  .layout { max-width: 1200px; margin: 0 auto; padding: clamp(18px, 3vw, 32px) var(--gutter) calc(64px + env(safe-area-inset-bottom)); display: grid; gap: clamp(18px, 3vw, 32px); align-items: start; }
+  .layout { max-width: var(--page-max); margin: 0 auto; padding: clamp(20px, 3vw, 32px) var(--gutter) calc(64px + env(safe-area-inset-bottom)); display: grid; gap: clamp(20px, 3vw, 32px); align-items: start; }
   .reporter-page { grid-template-columns: minmax(0, 1fr); }
   .admin-page { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nav" "form" "main"; }
   .admin-page > nav { grid-area: nav; min-width: 0; }
@@ -148,131 +191,89 @@
     .reporter-page .report { position: sticky; top: 20px; }
   }
   @media (min-width: 960px) {
-    .admin-page { grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "nav main" "form main"; }
+    .admin-page { grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "nav main" "form main"; }
   }
-  .report { padding: clamp(18px, 2.5vw, 24px); }
-  .report h2 { font-size: 19px; margin-bottom: 18px; }
+  .report { padding: clamp(20px, 2.5vw, 24px); }
+  .report h2 { font-size: var(--text-title); margin-bottom: 20px; }
 
-  /* Problem list */
-  .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 12px; }
-  .list-head h2 { font-size: 19px; }
-  .count { font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .snags { list-style: none; margin: 0; padding: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
-  .snag { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; padding: 18px 20px; border-top: 1px solid var(--line); }
-  .snag:first-child { border-top: 0; }
-  .snag h3 { font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
-  .snag .details { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 68ch; color: #d4d4d8; }
-  .shots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .snag .shot { display: block; border-radius: 8px; }
-  .snag .shot img { display: block; max-width: min(100%, 360px); max-height: 220px; object-fit: contain; border-radius: 8px; border: 1px solid var(--line); background: #000; }
-  .shots.many .shot img { width: 132px; height: 88px; object-fit: cover; }
-  .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 4px; }
-  .badges:empty { display: none; }
-  .badges .kind { margin-bottom: 0; }
-  .pill, .prio { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 700; border: 1px solid #3a3a40; color: var(--ink-2); }
-  .pill.needs-info { color: #ffc861; border-color: rgb(255 200 97 / .45); }
-  .pill.check { color: var(--fixed); border-color: rgb(61 220 132 / .45); }
-  .prio.urgent { color: #fff; background: var(--red-deep); border-color: var(--red-deep); }
-  .urgent { box-shadow: inset 3px 0 0 var(--red); }
-  .page-link { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin-top: 6px; font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
-  .page-link .icon { width: 15px; height: 15px; }
-  .meta.device { margin-top: 2px; }
-  .state.needs-info { color: #ffc861; }
-  .state.check, .state.fixed { color: var(--fixed); }
-  .state.wont-fix { color: var(--ink-2); }
-
-  /* Triage pickers, comment threads and the tester's fix check */
-  .triage { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .mini-select { min-height: 34px; padding: 0 30px 0 10px; border: 1px solid #3a3a40; border-radius: 8px; background: var(--raised); color: var(--ink); font: inherit; font-size: 13.5px; cursor: pointer; }
-  .mini-select:focus-visible { outline: 2px solid var(--red-text); outline-offset: 2px; }
-  .mini-select:disabled { opacity: .55; cursor: default; }
-  @media (pointer: coarse) { .mini-select { min-height: 40px; } }
-  .thread { margin-top: 10px; }
-  .thread summary { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; list-style: none; border-radius: 6px; }
-  .thread summary::-webkit-details-marker { display: none; }
-  .thread summary .icon { width: 16px; height: 16px; }
-  @media (hover: hover) { .thread summary:hover { color: var(--ink); } }
-  .thread[open] summary { color: var(--ink); }
-  .comments { list-style: none; margin: 8px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: grid; gap: 12px; max-width: 68ch; }
-  .comment-meta { font-size: 12.5px; color: var(--ink-2); }
-  .comment-meta strong { color: var(--ink); }
-  .comment.admin .comment-meta strong, .comment.agent .comment-meta strong { color: var(--red-text); }
-  .comment-text { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .comment-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 10px; max-width: 68ch; }
-  .comment-form textarea { min-height: 44px; }
-  .comment-form .error { grid-column: 1 / -1; grid-row: 2; }
-  .verify { display: grid; gap: 8px; margin-top: 12px; padding: 12px 14px; border: 1px solid rgb(61 220 132 / .35); border-radius: 10px; background: rgb(61 220 132 / .06); font-weight: 600; max-width: 68ch; }
-  .verify-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-  /* Search, tools and multi-select */
-  .list-head { align-items: center; }
+  /* List head, search, filters */
+  .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+  .list-head h2 { font-size: var(--text-title); }
   .list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
-  .search { flex: 0 1 240px; width: 240px !important; min-height: 36px !important; padding: 6px 12px !important; }
-  .bulk-bar { position: sticky; top: 8px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; margin-bottom: 12px; border-color: var(--red); }
-  .bulk-bar .btn.danger { margin-left: auto; }
-  .bulk-count { font-variant-numeric: tabular-nums; margin-right: 4px; }
-  .snag:has(> .pick-wrap) { grid-template-columns: 100px minmax(0, 1fr) auto; }
-  .pick-wrap { display: inline-flex; align-items: center; gap: 10px; align-self: start; cursor: pointer; }
-  .snag:has(.pick:checked) { background: rgb(255 42 58 / .06); }
-  .edit-form .wide-field { grid-column: 1 / -1; }
+  .search { flex: 0 1 240px; width: 240px !important; min-height: 36px !important; padding: 4px 12px !important; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--edge); background: transparent; color: var(--ink-2); font: inherit; font-size: var(--text-meta); font-weight: 600; cursor: pointer; }
+  .chip-btn .n { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .chips-label { align-self: center; margin-right: 4px; font-size: var(--text-meta); font-weight: 600; color: var(--ink-2); }
+  .chip-btn .icon { width: 16px; height: 16px; }
+  .chip-btn[aria-pressed="true"] { background: var(--red-tint); border-color: var(--red); color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .chip-btn:not([aria-pressed="true"]):hover { border-color: var(--field); color: var(--ink); } }
+  @media (pointer: coarse) { .chip-btn { min-height: 40px; } }
+  .kind-switch { margin-bottom: 20px; }
   @media (max-width: 600px) {
     .list-tools { width: 100%; }
     .search { flex: 1 1 100%; width: 100% !important; }
-    .snag .shots.many .shot img { width: 104px; height: 70px; }
   }
-  .meta { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
-  .done h3 { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+  /* Tester list: filled rows on the wall, a 4px step apart */
+  .snags { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .snag { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; padding: 20px; background: var(--sheet); border-radius: 12px; }
+  .snag h3 { font-size: var(--text-title-sm); font-weight: 650; overflow-wrap: anywhere; }
+  .details { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 68ch; color: var(--ink-body); }
+  .shots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .shot { display: block; border-radius: 8px; }
+  .shot img { display: block; max-width: min(100%, 360px); max-height: 220px; object-fit: contain; border-radius: 8px; background: var(--black); }
+  .shots.many .shot img { width: 132px; height: 88px; object-fit: cover; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: var(--text-meta); color: var(--ink-2); }
+  .done h3, .done .brief-title { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1.5px; }
   .done .details { color: var(--ink-2); }
-  .empty { padding: 36px 24px; text-align: center; color: var(--ink-2); }
-  .empty strong { display: block; color: var(--ink); font-size: 16px; margin-bottom: 4px; }
+  .empty { padding: 40px 24px; text-align: center; color: var(--ink-2); }
+  .empty strong { display: block; color: var(--ink); font-size: var(--text-title-sm); margin-bottom: 4px; }
   @media (max-width: 600px) {
     /* Number and status share the first line; the text gets the full width below. */
-    .snag { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding: 16px; }
+    .snag { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 16px; }
     .snag > .snag-body { grid-column: 1 / -1; grid-row: 2; }
-    .snag:has(> .pick-wrap) { grid-template-columns: minmax(0, 1fr) auto; }
     .snag .shots:not(.many) .shot, .snag .shots:not(.many) .shot img { width: 100%; max-width: none; }
+    .shots.many .shot img { width: 104px; height: 72px; }
   }
 
+  /* Badges: kind, priority, status. One mark per meaning. */
+  .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
+  .badges:empty { display: none; }
+  .pill, .prio, .new-mark { display: inline-flex; align-items: center; flex: none; height: 22px; padding: 0 8px; border-radius: 99px; font-size: var(--text-meta); font-weight: 650; border: 1px solid var(--edge); color: var(--ink-2); white-space: nowrap; }
+  .pill.needs-info { color: var(--amber); border-color: var(--amber-edge); }
+  .pill.check { color: var(--fixed); border-color: var(--fixed-edge); }
+  .prio.urgent { color: var(--white); background: var(--red-deep); border-color: var(--red-deep); }
+  .new-mark { color: var(--ink); background: var(--raised-2); border-color: transparent; }
+  .kind { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-meta); font-weight: 650; color: var(--red-text); white-space: nowrap; }
+  .kind .icon { width: 14px; height: 14px; }
+  .page-link { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; margin-top: 8px; font-size: var(--text-label); font-weight: 600; overflow-wrap: anywhere; }
+  .page-link .icon { width: 16px; height: 16px; }
+  .state { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-meta); font-weight: 700; color: var(--red-text); white-space: nowrap; }
+  .state.needs-info { color: var(--amber); }
+  .state.check, .state.fixed { color: var(--fixed); }
+  .state.wont-fix { color: var(--ink-2); }
+
   /* Error-code tag: a red block with the number; when fixed it glitches out, leaving a dashed outline. */
-  .tag { position: relative; isolation: isolate; justify-self: start; display: inline-grid; place-items: center; min-width: 56px; height: 28px; padding: 0 10px; color: #0b0b0c; font: 800 14px/1 var(--mono); letter-spacing: .02em; }
-  .tag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); border-radius: 3px; box-shadow: -2px 0 0 rgb(255 255 255 / .55), 2px 0 0 #7a0710; }
+  .tag { position: relative; isolation: isolate; justify-self: start; align-self: start; display: inline-grid; place-items: center; flex: none; min-width: 56px; height: 28px; padding: 0 8px; color: var(--wall); font: 800 var(--text-label)/1 var(--mono); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .tag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); border-radius: 3px; box-shadow: -2px 0 0 var(--highlight), 2px 0 0 var(--red-dark); }
   .done .tag { color: var(--ink-2); outline: 1.5px dashed var(--field); outline-offset: -1.5px; border-radius: 3px; }
   .done .tag::before { opacity: 0; }
-  .tag.mini { min-width: 30px; height: 22px; padding: 0 7px; font-size: 12.5px; }
+  .tag.mini { min-width: 32px; height: 22px; padding: 0 8px; font-size: var(--text-meta); }
   .tag.mini.zero { color: var(--ink-2); outline: 1.5px dashed var(--field); outline-offset: -1.5px; }
   .tag.mini.zero::before { opacity: 0; }
-
-  .state { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--red-text); white-space: nowrap; }
-  .done .state { color: var(--fixed); }
-  .peel-wrap { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-  .peel { appearance: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid #8a8a93; border-radius: 6px; background: var(--well) center / 16px no-repeat; cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out); }
-  .peel:active { transform: scale(.9); }
-  .peel:checked { background-color: var(--fixed); border-color: var(--fixed); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
-
-  /* Filter chips (type, status) and the reporter's Problem / Feature request switch */
-  .filters { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 12px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border-radius: 99px; border: 1px solid #3a3a40; background: transparent; color: var(--ink-2); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
-  .chip-btn .n { font: 700 12px/1 var(--mono); }
-  .chips-label { align-self: center; margin-right: 2px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
-  .chip-btn .icon { width: 16px; height: 16px; }
-  .chip-btn[aria-pressed="true"] { background: rgb(255 42 58 / .14); border-color: var(--red); color: var(--ink); }
-  @media (hover: hover) { .chip-btn:not([aria-pressed="true"]):hover { border-color: var(--field); color: var(--ink); } }
-  @media (pointer: coarse) { .chip-btn { min-height: 40px; } }
-  .kind-switch { margin-bottom: 18px; }
-
-  /* Feature requests: outlined number and a label, so they read apart from bugs without a new colour */
   .feature .tag { color: var(--red-text); }
   .feature .tag::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--red); }
-  .kind { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 4px; font-size: 12px; font-weight: 700; color: var(--red-text); }
-  .kind .icon { width: 14px; height: 14px; }
 
-  .row-actions { display: flex; align-items: center; gap: 4px; }
+  .row-actions { display: flex; align-items: center; align-self: start; gap: 4px; }
+  .peel-wrap { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px; font-size: var(--text-label); font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .peel { appearance: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--control); border-radius: 6px; background: var(--well) center / 16px no-repeat; cursor: pointer; transition: background-color var(--dur-micro) ease, border-color var(--dur-micro) ease, transform var(--dur-micro) var(--ease-out); }
+  .peel:active { transform: scale(.9); }
+  .peel:checked { background-color: var(--fixed); border-color: var(--fixed); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
   .icon-btn { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); cursor: pointer; }
-  @media (hover: hover) { .icon-btn:hover { color: var(--red-text); background: #1d1d20; } }
-  @media (pointer: coarse) { .icon-btn { width: 42px; height: 42px; } }
-  .btn.danger { background: transparent; color: var(--red-text); border-color: rgb(255 42 58 / .45); margin-left: auto; }
-  @media (hover: hover) { .btn.danger:not(:disabled):hover { background: rgb(255 42 58 / .1); border-color: var(--red); } }
+  @media (hover: hover) and (pointer: fine) { .icon-btn:hover { color: var(--red-text); background: var(--raised); } }
+  @media (pointer: coarse) { .icon-btn { width: 44px; height: 44px; } }
 
   /* Signature motion: a report glitches in when it lands and glitches out when fixed. */
   @keyframes glitch-in {
@@ -288,100 +289,225 @@
     75% { opacity: 1; transform: translateX(-2px); clip-path: inset(30% 0 35% 0); }
     100% { opacity: 0; transform: none; clip-path: inset(50% 0 50% 0); }
   }
-  @keyframes landed { from { background-color: rgb(255 42 58 / .12); } }
+  @keyframes landed { from { background-color: var(--red-tint); } }
   .fresh { animation: landed 1600ms var(--ease-out); }
-  .fresh .tag::before, .stuck .tag::before { animation: glitch-in 360ms steps(4, end); }
-  .peeled .tag::before { animation: glitch-out 380ms steps(4, end) both; }
+  .fresh .tag::before, .stuck .tag::before { animation: glitch-in 260ms steps(4, end); }
+  .peeled .tag::before { animation: glitch-out 240ms steps(4, end) both; }
+
+  /* Comments and the tester's fix check */
+  .thread { margin-top: 12px; }
+  .thread summary { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: var(--text-meta); font-weight: 600; color: var(--ink-2); cursor: pointer; list-style: none; border-radius: 6px; }
+  .thread summary::-webkit-details-marker { display: none; }
+  .thread summary .icon { width: 16px; height: 16px; }
+  @media (hover: hover) and (pointer: fine) { .thread summary:hover { color: var(--ink); } }
+  .thread[open] summary { color: var(--ink); }
+  .comments { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; max-width: 68ch; }
+  .comment { padding: 8px 12px; border-radius: 8px; background: var(--raised); }
+  .comment.admin, .comment.agent { background: var(--red-wash); }
+  .comment-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: var(--text-meta); color: var(--ink-2); }
+  .comment-meta strong { color: var(--ink); }
+  .comment.admin .comment-meta strong, .comment.agent .comment-meta strong { color: var(--red-text); }
+  .comment-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-body); }
+  .comment-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 8px; max-width: 68ch; }
+  .comment-form textarea { min-height: 44px; }
+  .comment-form .error { grid-column: 1 / -1; grid-row: 2; }
+  .verify { display: grid; gap: 8px; margin-top: 12px; padding: 12px 16px; border-radius: 12px; background: var(--fixed-wash); font-weight: 600; max-width: 68ch; }
+  .verify-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Admin: what needs you, as four counts that filter the list */
+  .needs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: 24px; }
+  .need { display: grid; align-content: start; gap: 4px; min-height: 88px; padding: 12px 16px; border: 1px solid transparent; border-radius: 12px; background: var(--sheet); color: var(--ink-2); font: inherit; font-size: var(--text-meta); text-align: left; cursor: pointer; }
+  .need-n { font-size: var(--text-headline); font-weight: 750; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .need.urgent .need-n { color: var(--red-text); }
+  .need.none .need-n { color: var(--ink-2); }
+  .need[aria-pressed="true"] { border-color: var(--red); background: var(--red-wash); color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .need:not([aria-pressed="true"]):hover { background: var(--raised); } }
+  @media (max-width: 720px) { .needs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* Admin: the list and the open report side by side on wide screens */
+  .workbench-list { min-width: 0; }
+  .workbench-list .list-tools { width: 100%; margin-left: 0; }
+  .workbench-list .search { flex: 1 1 200px; width: auto !important; }
+  .workbench { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+  .detail-pane { display: none; }
+  @media (min-width: 1240px) {
+    .workbench { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .detail-pane { display: block; position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; border-radius: 12px; background: var(--sheet); }
+  }
+  .detail-empty { display: grid; place-content: center; gap: 4px; min-height: 240px; padding: 32px; text-align: center; color: var(--ink-2); }
+  .detail-empty strong { color: var(--ink); font-size: var(--text-title-sm); }
+  .briefs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .brief { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding-right: 12px; background: var(--sheet); border-radius: 12px; }
+  .brief:has(> .pick-wrap) { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .brief.selected { background: var(--raised); }
+  .brief.urgent::before, .brief.selected::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--red); }
+  .brief.urgent:not(.selected)::before { background: var(--red-deep); }
+  .brief:has(.pick:checked) { background: var(--red-wash); }
+  .brief-main { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; min-width: 0; padding: 12px 0 12px 16px; border: 0; border-radius: 12px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: transform var(--dur-micro) var(--ease-out); }
+  .brief-main:active { transform: scale(.99); }
+  .brief-main:focus-visible { outline-offset: -2px; }
+  @media (hover: hover) and (pointer: fine) { .brief:not(.selected):hover { background: var(--raised); } }
+  .brief-text { display: grid; gap: 4px; min-width: 0; }
+  .brief-title { font-weight: 650; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .brief-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--text-meta); color: var(--ink-2); }
+  .brief-meta .count { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+  .brief-meta .icon { width: 14px; height: 14px; }
+  .brief .peel-wrap { padding: 4px 0; }
+  .pick-wrap { display: inline-flex; align-items: center; padding-left: 16px; cursor: pointer; }
+  .pick { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--control); border-radius: 6px; background: var(--well) center / 16px no-repeat; cursor: pointer; }
+  .pick:checked { background-color: var(--red-deep); border-color: var(--red-deep); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  .bulk-bar { position: sticky; top: 8px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; margin-bottom: 12px; background: var(--raised); border-radius: 12px; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+  @starting-style { .bulk-bar { opacity: 0; transform: translateY(-8px); } }
+  .bulk-bar .btn.danger { margin-left: auto; }
+  .bulk-count { font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .mini-select { min-height: 36px; padding: 0 32px 0 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--raised); color: var(--ink); font: inherit; font-size: var(--text-label); cursor: pointer; }
+  .mini-select:focus-visible { outline: 2px solid var(--red-text); outline-offset: 2px; }
+  .mini-select:disabled { background: var(--well); border-color: var(--line); color: var(--ink-2); cursor: not-allowed; }
+  @media (pointer: coarse) { .mini-select { min-height: 44px; } }
+
+  /* The open report */
+  .detail { display: grid; gap: 16px; padding: 24px; }
+  .detail-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 12px; }
+  .detail-head h2 { font-size: var(--text-title); padding-top: 2px; }
+  .detail .badges { margin: 0; }
+  .detail .details, .detail .page-link { margin: 0; }
+  .detail .shots { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .detail .shots:not(.many) { grid-template-columns: minmax(0, 1fr); }
+  .detail .shot img { width: 100%; max-width: none; max-height: 360px; object-fit: contain; }
+  .detail .shots.many .shot img { width: 100%; height: 120px; object-fit: cover; }
+  .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; font-size: var(--text-meta); }
+  .facts dt { color: var(--ink-2); }
+  .facts dd { color: var(--ink-body); overflow-wrap: anywhere; }
+  .triage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; border-radius: 12px; background: var(--well); }
+  .triage .btn.danger { margin-left: auto; }
+  .discussion h3 { font-size: var(--text-title-sm); margin-bottom: 4px; }
+
+  /* Below 1240px the open report slides in from the right as a drawer; on phones it fills the screen. */
+  .drawer { position: fixed; inset: 0 0 0 auto; width: min(560px, 100vw); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: var(--sheet); color: var(--ink); overflow: auto; overscroll-behavior: contain;
+    transform: translateX(100%); transition: transform var(--dur-drawer) var(--ease-drawer), display var(--dur-drawer) allow-discrete, overlay var(--dur-drawer) allow-discrete; }
+  .drawer[open] { transform: none; }
+  @starting-style { .drawer[open] { transform: translateX(100%); } }
+  .drawer::backdrop { background: transparent; transition: background-color var(--dur-drawer) ease, display var(--dur-drawer) allow-discrete, overlay var(--dur-drawer) allow-discrete; }
+  .drawer[open]::backdrop { background: var(--scrim); }
+  @starting-style { .drawer[open]::backdrop { background: transparent; } }
+  .drawer .detail { padding: calc(20px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom)); }
+
+  /* Undo toast: enters and leaves through the bottom edge */
+  .toast-host { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 10; width: max-content; max-width: calc(100vw - 32px); translate: -50% 0; pointer-events: none; }
+  .toast-host { display: grid; }
+  .toast { grid-area: 1 / 1; display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 16px; border-radius: 12px; background: var(--raised-2); color: var(--ink); box-shadow: var(--toast-shadow); pointer-events: auto; transition: opacity 400ms ease, transform 400ms ease; }
+  @starting-style { .toast { opacity: 0; transform: translateY(100%); } }
+  .toast.leaving { opacity: 0; transform: translateY(100%); transition-duration: 200ms; }
+  .toast-undo { min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--white); color: var(--black); font: inherit; font-weight: 700; cursor: pointer; }
 
   /* Project and client lists: a swipeable strip everywhere, except the desktop admin rail, which stacks. */
   .rail-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-left: 4px; }
-  .rail-head h2 { font-size: 13px; font-weight: 700; color: var(--ink-2); }
-  .rail-group + .rail-group { margin-top: 18px; }
-  .ws-list { list-style: none; margin: 0 calc(var(--gutter) * -1); padding: 2px var(--gutter) 6px; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .rail-head h2 { font-size: var(--text-meta); font-weight: 700; color: var(--ink-2); }
+  .rail-group + .rail-group { margin-top: 20px; }
+  .ws-list { list-style: none; margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter) 8px; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
   .ws-list::-webkit-scrollbar { display: none; }
   .ws-list li { flex: 0 0 auto; display: flex; scroll-snap-align: start; }
   /* In strips every card is the same height with a one-line name; the full name is in the tooltip. */
   .ws-list .ws-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ws { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; width: clamp(200px, 26vw, 300px); min-height: 52px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+  .ws { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; width: clamp(200px, 26vw, 300px); min-height: 52px; padding: 8px 12px; border: 1px solid transparent; border-radius: 12px; background: var(--sheet); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
   .ws-name { display: block; font-weight: 600; overflow-wrap: anywhere; line-height: 1.3; }
-  .ws-env { display: block; font-size: 12.5px; color: var(--ink-2); }
+  .ws-env { display: block; font-size: var(--text-meta); color: var(--ink-2); }
   .ws[aria-current="true"] { border-color: var(--red); }
-  @media (hover: hover) { .ws:not([aria-current="true"]):hover { border-color: var(--field); } }
-  .empty-note { font-size: 13px; color: var(--ink-2); padding: 4px; }
+  @media (hover: hover) and (pointer: fine) { .ws:not([aria-current="true"]):hover { background: var(--raised); } }
+  .empty-note { font-size: var(--text-meta); color: var(--ink-2); padding: 4px; }
   @media (min-width: 960px) {
     .admin-page .ws-list { display: grid; gap: 4px; margin: 0; padding: 0; overflow: visible; }
     .admin-page .ws-list .ws-name { white-space: normal; }
-    .admin-page .ws { width: 100%; background: transparent; border-color: transparent; }
-    .admin-page .ws[aria-current="true"] { background: var(--sheet); border-color: #3a3a40; }
-    .admin-page .ws:not([aria-current="true"]):hover { background: #121214; border-color: transparent; }
+    .admin-page .ws { width: 100%; background: transparent; }
+    .admin-page .ws[aria-current="true"] { background: var(--sheet); border-color: transparent; box-shadow: inset 3px 0 0 var(--red); }
+    .admin-page .ws:not([aria-current="true"]):hover { background: var(--sheet); }
   }
-  .switcher { margin-bottom: clamp(14px, 2vw, 20px); }
-
-  .rail-forms { grid-area: form; display: grid; gap: 12px; align-self: start; }
-  .new-ws summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; font-weight: 650; cursor: pointer; list-style: none; border-radius: 12px; }
-  .new-ws summary::-webkit-details-marker { display: none; }
-  .new-ws summary .icon { color: var(--red-text); transition: transform 200ms var(--ease-out); }
-  .new-ws[open] summary .icon { transform: rotate(45deg); }
-  .new-ws form { padding: 4px 16px 18px; }
-
-  /* Admin: connecting AI coding agents (MCP) */
-  .agents { padding: clamp(16px, 2.5vw, 22px); margin-bottom: 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } /* minmax(0) lets the code box scroll instead of widening the page */
-  .agents.off { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  .agents h2 { font-size: 17px; margin-bottom: 2px; }
-  .agents-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 16px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tab { min-height: 36px; padding: 0 14px; border-radius: 99px; border: 1px solid #3a3a40; background: transparent; color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .tab[aria-pressed="true"] { background: rgb(255 42 58 / .14); border-color: var(--red); color: var(--ink); }
-  .snippet-wrap { position: relative; }
-  .snippet { margin: 0; padding: 14px 112px 14px 16px; background: var(--well); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; font: 13px/1.6 var(--mono); color: #e4e4e7; white-space: pre; }
-  .snippet-wrap .btn { position: absolute; top: 8px; right: 8px; }
-  @media (max-width: 720px) { .agents.off { grid-template-columns: minmax(0, 1fr); } }
-
-  /* Editing a project or client in place */
-  .head-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
-  .edit-form { padding: clamp(16px, 2.5vw, 22px); margin-bottom: 18px; }
-  .edit-form h2 { font-size: 17px; margin-bottom: 14px; }
-  .edit-form .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 16px; }
-  .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .checks { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 2px; }
-  .checks label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
-  @media (hover: hover) { .checks label:hover { background: #1a1a1d; } }
-  .pick { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid #8a8a93; border-radius: 6px; background: var(--well) center / 16px no-repeat; cursor: pointer; }
-  .pick:checked { background-color: var(--red-deep); border-color: var(--red-deep); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
-  .checks-set { border: 0; padding: 0; margin: 0 0 4px; min-width: 0; }
-  .checks-set legend { padding: 0; margin-bottom: 6px; }
+  .switcher { margin-bottom: 0; }
   .reporter-page > .switcher { grid-column: 1 / -1; margin: 0; min-width: 0; }
 
-  .ws-head { display: grid; gap: 10px; margin-bottom: 18px; }
-  .ws-head h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
-  .env-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-  .env-row a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+  .rail-forms { grid-area: form; display: grid; gap: 8px; align-self: start; }
+  .new-ws summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; font-weight: 650; cursor: pointer; list-style: none; border-radius: 12px; }
+  .new-ws summary::-webkit-details-marker { display: none; }
+  .new-ws summary .icon { color: var(--red-text); transition: transform var(--dur-short) var(--ease-out); }
+  .new-ws[open] summary .icon { transform: rotate(45deg); }
+  .new-ws form { padding: 4px 16px 20px; }
 
-  /* Admin: project key panel */
-  .access { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 20px; padding: clamp(16px, 2.5vw, 22px); margin-bottom: 26px; }
-  .access .key { display: block; margin: 4px 0 6px; font: 800 clamp(20px, 3.4vw, 26px)/1.2 var(--mono); letter-spacing: .06em; color: #fff; overflow-wrap: anywhere; user-select: all; }
+  /* Project head and its settings drawer (key and agents) */
+  .ws-head { display: grid; gap: 8px; margin-bottom: 20px; }
+  .ws-head h1 { font-size: var(--text-display); font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .head-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+  .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .env-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .env-row a { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: var(--text-label); overflow-wrap: anywhere; }
+  .settings { margin-bottom: 24px; }
+  .settings > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 52px; padding: 8px 16px; font-weight: 650; cursor: pointer; list-style: none; border-radius: 12px; }
+  .settings > summary::-webkit-details-marker { display: none; }
+  .settings > summary .icon { color: var(--ink-2); }
+  .settings > summary .hint { font-family: var(--mono); letter-spacing: .04em; }
+  .settings > summary .chev { margin-left: auto; transition: transform var(--dur-short) var(--ease-out); }
+  .settings[open] > summary .chev { transform: rotate(180deg); }
+  .settings-body { display: grid; gap: 4px; padding: 0 4px 4px; }
+  .settings .access, .settings .agents { background: var(--well); margin: 0; }
+
+  /* Admin: project key and AI agents */
+  .access { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 20px; padding: 20px; margin-bottom: 24px; }
+  .access .key { display: block; margin: 4px 0 8px; font: 800 clamp(20px, 3.4vw, 28px)/1.2 var(--mono); letter-spacing: .06em; color: var(--white); overflow-wrap: anywhere; user-select: all; }
   .access-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .agents { padding: 20px; margin-bottom: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } /* minmax(0) lets the code box scroll instead of widening the page */
+  .agents.off { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .agents h2 { font-size: var(--text-title-sm); margin-bottom: 4px; }
+  .agents-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tab { min-height: 36px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--edge); background: transparent; color: var(--ink-2); font: inherit; font-size: var(--text-label); font-weight: 600; cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--red-tint); border-color: var(--red); color: var(--ink); }
+  .snippet-wrap { position: relative; }
+  .snippet { margin: 0; padding: 16px 112px 16px 16px; background: var(--black); border-radius: 8px; overflow-x: auto; font: var(--text-meta)/1.6 var(--mono); color: var(--ink-body); white-space: pre; }
+  .snippet-wrap .btn { position: absolute; top: 8px; right: 8px; }
   @media (max-width: 720px) {
-    .access { grid-template-columns: minmax(0, 1fr); }
+    .agents.off, .access { grid-template-columns: minmax(0, 1fr); }
     .access-actions { justify-content: stretch; }
     .access-actions .btn { flex: 1 1 140px; }
   }
 
+  /* Editing a project or client in place */
+  .edit-form { padding: 20px; margin-bottom: 20px; }
+  .edit-form h2 { font-size: var(--text-title-sm); margin-bottom: 16px; }
+  .edit-form .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 16px; }
+  .edit-form .wide-field { grid-column: 1 / -1; }
+  .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .form-actions .btn.danger { margin-left: auto; }
+  .checks { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 4px; }
+  .checks label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+  @media (hover: hover) and (pointer: fine) { .checks label:hover { background: var(--raised); } }
+  .checks-set { border: 0; padding: 0; margin: 0 0 4px; min-width: 0; }
+  .checks-set legend { padding: 0; margin-bottom: 8px; }
+
   /* Sign-in screens */
   .auth { min-height: 100dvh; display: grid; place-items: center; padding: 32px var(--gutter) calc(32px + env(safe-area-inset-bottom)); }
-  .auth .sheet { width: min(100%, 420px); padding: clamp(24px, 5vw, 34px) clamp(20px, 5vw, 30px) clamp(22px, 5vw, 28px); border-top: 3px solid var(--red); }
-  .auth h1 { font-size: 22px; margin-top: 22px; }
-  .auth .lede { color: var(--ink-2); margin: 6px 0 22px; }
-  .auth .key-input { font: 700 18px/1.2 var(--mono) !important; letter-spacing: .08em; text-transform: uppercase; }
+  .auth .sheet { width: min(100%, 420px); padding: clamp(24px, 5vw, 32px) clamp(20px, 5vw, 32px) clamp(24px, 5vw, 28px); border-top: 3px solid var(--red); }
+  .auth h1 { font-size: var(--text-headline); margin-top: 24px; }
+  .auth .lede { color: var(--ink-2); margin: 8px 0 24px; }
+  .auth .key-input { font: 700 var(--text-title)/1.2 var(--mono) !important; letter-spacing: .08em; text-transform: uppercase; }
   .auth .key-input::placeholder { letter-spacing: .08em; }
   .key-row { display: flex; gap: 8px; }
   .key-row input { flex: 1; min-width: 0; }
-  .auth .error { margin-bottom: 14px; }
-  .auth .foot { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+  .auth .error { margin-bottom: 16px; }
+  .auth .foot { margin: 24px -4px 0; padding: 12px 16px; border-radius: 8px; background: var(--well); font-size: var(--text-label); color: var(--ink-2); }
+
+  /* Rows glide to their new place when a change re-sorts the list (where the browser supports it). */
+  ::view-transition-group(*) { animation-duration: var(--dur-short); animation-timing-function: var(--ease-in-out); }
 
   @media (prefers-reduced-motion: reduce) {
-    .fresh, .fresh .tag::before, .stuck .tag::before, .peeled .tag::before, .wordmark::before, .wordmark::after { animation: none; }
-    .btn, .peel, .drop, .ws, .new-ws summary .icon, input, textarea { transition: none; }
+    .fresh .tag::before, .stuck .tag::before, .peeled .tag::before, .wordmark::before, .wordmark::after { animation: none !important; }
+    .fresh { animation-duration: 800ms; }
+    .btn, .peel, .drop, .ws, .chip-btn, .tab, .icon-btn, .need, .brief-main, .new-ws summary .icon, .settings > summary .chev { transition: none; }
+    .btn:active, .chip-btn:active, .tab:active, .ws:active, .icon-btn:active, .need:active, .brief-main:active, .peel:active { transform: none; }
+    /* Fewer and gentler, not none: things still fade, they just don't travel. */
+    .drawer, .toast, .toast.leaving, .bulk-bar, .thumb, .notice { transform: none !important; transition-property: opacity, display, overlay; }
+    .drawer { opacity: 0; }
+    .drawer[open] { opacity: 1; }
+    @starting-style { .drawer[open] { opacity: 0; } .toast, .bulk-bar, .thumb, .notice { transform: none; } }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   }
 </style>
 </head>
@@ -407,6 +533,8 @@ const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
 const MAX_SHOTS = 5; // per report, matches the server
 const fresh = new Set(); // ids that just landed, so they get the glitch-in motion once
 const threads = { open: new Set(), drafts: new Map() }; // open comment threads and unsent replies survive re-renders
+const toastHost = el('div', { className: 'toast-host', role: 'status' });
+document.body.append(toastHost);
 let focusRefresh = null; // the current page's refresh-on-focus handler, replaced when the view changes
 
 const ICONS = {
@@ -428,6 +556,8 @@ const ICONS = {
   x: 'M6 6l12 12M18 6L6 18',
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
   select: 'M4 4h7v7H4zM13 7.5h7M4 13h7v7H4zM13 16.5h7M5.5 16.5l1.5 1.5 3-3',
+  chev: 'M6 9l6 6 6-6',
+  key: 'M14.5 4a5.5 5.5 0 1 1-4.3 8.9L4 19v1h3v-2h2v-2h2l1.1-1.1A5.5 5.5 0 0 1 14.5 4zM16 8.5h.01',
 };
 
 function icon(name) {
@@ -459,7 +589,7 @@ const iconButton = (iconName, label, props) => el('button', { type: 'button', ..
 async function api(url, method, body) {
   const res = await fetch(url, { method: method || 'GET', headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(data.error || 'Something went wrong. Please try again.'), { status: res.status });
+  if (!res.ok) throw Object.assign(new Error(data.error || 'Something went wrong. Check your connection and try again.'), { status: res.status });
   return data;
 }
 
@@ -480,6 +610,30 @@ const ordered = (issues) => [...issues].sort((a, b) => isClosed(a) - isClosed(b)
 const openCount = (issues) => issues.filter((i) => !isClosed(i)).length;
 const timeEl = (t) => el('time', { dateTime: new Date(t).toISOString(), title: new Date(t).toLocaleString() }, timeAgo(t));
 const savedName = () => { try { return localStorage.getItem('reporter') || ''; } catch { return ''; } };
+
+// Undo toast. `commit` runs when it times out, when another toast replaces it, or when the page closes; `undo` when Undo is pressed.
+let pendingToast = null;
+function undoToast(message, { undo, commit }) {
+  pendingToast?.();
+  let done = false;
+  const finish = (fn) => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    removeEventListener('pagehide', settle);
+    if (pendingToast === settle) pendingToast = null;
+    node.classList.add('leaving');
+    setTimeout(() => node.remove(), 200);
+    fn();
+  };
+  const settle = () => finish(commit);
+  const node = el('div', { className: 'toast' }, el('span', {}, message),
+    el('button', { type: 'button', className: 'toast-undo', onclick: () => finish(undo) }, 'Undo'));
+  const timer = setTimeout(settle, 6000);
+  addEventListener('pagehide', settle);
+  pendingToast = settle;
+  toastHost.append(node);
+}
 
 async function copyText(text, button, label) {
   try { await navigator.clipboard.writeText(text); } catch { window.prompt('Copy this:', text); return; }
@@ -551,9 +705,9 @@ function thread(issue, token, onChange, as) {
     }
   } }, box, error, send);
   box.onkeydown = (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) form.requestSubmit(); };
-  d.append(n ? el('ol', { className: 'comments' }, ...issue.comments.map((c) => el('li', { className: `comment ${c.role}` },
-    el('p', { className: 'comment-meta' }, el('strong', {}, c.author), ' · ', timeEl(c.at)),
-    el('p', { className: 'comment-text' }, c.text)))) : null, form);
+  d.append(...(n ? [el('ol', { className: 'comments' }, ...issue.comments.map((c) => el('li', { className: `comment ${c.role}` },
+    el('p', { className: 'comment-meta' }, el('strong', {}, c.author), timeEl(c.at)),
+    el('p', { className: 'comment-text' }, c.text))))] : []), form); // append() would print a null as text
   return d;
 }
 
@@ -595,56 +749,40 @@ function verifyBar(issue, token, onChange) {
       el('button', { type: 'button', className: 'btn quiet small', onclick: answer(false) }, 'Still broken')), error);
 }
 
-function snagRow(issue, token, { admin, onToggle, onDelete, onChange, onError, pick }) {
-  const closed = isClosed(issue);
-  const li = el('li', { className: `snag${closed ? ' done' : ''}${isFeature(issue) ? ' feature' : ''}${issue.priority === 'urgent' && !closed ? ' urgent' : ''}${fresh.has(issue.id) ? ' fresh' : ''}` });
+const shotUrl = (token, name) => `/shots/${token}/${name}`;
+const pageLink = (issue) => issue.page ? el('a', { className: 'page-link', href: issue.page, target: '_blank', rel: 'noopener noreferrer' }, icon('external'), issue.page.replace(/^https?:\/\//, '')) : null;
+const shotsOf = (issue, token) => issue.shots.length ? el('div', { className: `shots${issue.shots.length > 1 ? ' many' : ''}` }, ...issue.shots.map((name, n) =>
+  el('a', { className: 'shot', href: shotUrl(token, name), target: '_blank', rel: 'noopener' },
+    el('img', { src: shotUrl(token, name), alt: `Screenshot ${n + 1} of ${issue.shots.length} for #${issue.number}`, loading: 'lazy' })))) : null;
+const numberTag = (issue) => el('span', { className: 'tag' }, el('span', { className: 'sr-only' }, isFeature(issue) ? 'Feature request ' : 'Problem '), `#${issue.number ?? '–'}`);
+const rowClass = (base, issue) => `${base}${isClosed(issue) ? ' done' : ''}${isFeature(issue) ? ' feature' : ''}${issue.priority === 'urgent' && !isClosed(issue) ? ' urgent' : ''}`;
+const closedBy = (issue) => issue.doneBy && (issue.status === 'fixed' || issue.status === 'check') ? `Fixed by ${issue.doneBy}` : issue.doneBy && issue.status === 'wont-fix' ? `Closed by ${issue.doneBy}` : '';
+
+// The tester's row: the whole report, its fix check and the comments, in one place.
+function snagRow(issue, token, { onChange }) {
+  const li = el('li', { className: rowClass('snag', issue) + (fresh.has(issue.id) ? ' fresh' : '') });
   fresh.delete(issue.id);
-  const shotUrl = (name) => `/shots/${token}/${name}`;
-  const fixedBy = issue.doneBy && (issue.status === 'fixed' || issue.status === 'check') ? ` · fixed by ${issue.doneBy}` : issue.doneBy && issue.status === 'wont-fix' ? ` · closed by ${issue.doneBy}` : '';
-  let end;
-  if (onToggle) {
-    const box = el('input', { type: 'checkbox', className: 'peel', checked: issue.status === 'fixed', onchange: () => onToggle(issue, box, li) });
-    box.setAttribute('aria-label', `Mark #${issue.number} “${issue.title}” as fixed`);
-    end = el('label', { className: 'peel-wrap' }, box, 'Fixed');
-  } else {
-    end = el('span', { className: `state ${issue.status}` }, icon(closed || issue.status === 'check' ? 'check' : 'circle'), STATUS[issue.status]);
-  }
-  const remove = onDelete && el('button', { type: 'button', className: 'icon-btn', title: 'Delete', ariaLabel: `Delete #${issue.number} “${issue.title}”`, onclick: () => onDelete(issue) }, icon('trash'));
-  const tag = el('span', { className: 'tag' }, el('span', { className: 'sr-only' }, isFeature(issue) ? 'Feature request ' : 'Problem '), `#${issue.number ?? '–'}`);
-  let lead = tag;
-  if (pick) {
-    const box = el('input', { type: 'checkbox', className: 'pick', checked: pick.picked.has(issue.id), onchange: () => pick.onPick(issue, box.checked) });
-    box.setAttribute('aria-label', `Select #${issue.number} “${issue.title}”`);
-    lead = el('label', { className: 'pick-wrap' }, box, tag);
-  }
-  const c = issue.context || {};
-  const device = admin && [c.browser, c.os, c.screen && `screen ${c.screen}`, c.viewport && `window ${c.viewport}`, c.language].filter(Boolean).join(' · ');
-  const pill = admin ? !['open', 'fixed'].includes(issue.status) && el('span', { className: `pill ${issue.status}` }, STATUS[issue.status]) : null;
-  li.append(lead,
+  const closed = isClosed(issue);
+  li.append(numberTag(issue),
     el('div', { className: 'snag-body' },
-      el('div', { className: 'badges' },
-        isFeature(issue) ? el('span', { className: 'kind', ariaHidden: 'true' }, icon('bulb'), 'Feature request') : null,
-        admin && issue.priority !== 'normal' ? el('span', { className: `prio ${issue.priority}` }, PRIORITY[issue.priority]) : null,
-        pill),
+      isFeature(issue) ? el('div', { className: 'badges' }, el('span', { className: 'kind', ariaHidden: 'true' }, icon('bulb'), 'Feature request')) : null,
       el('h3', {}, issue.title),
       issue.details ? el('p', { className: 'details' }, issue.details) : null,
-      issue.page ? el('a', { className: 'page-link', href: issue.page, target: '_blank', rel: 'noopener noreferrer' }, icon('external'), issue.page.replace(/^https?:\/\//, '')) : null,
-      issue.shots.length ? el('div', { className: `shots${issue.shots.length > 1 ? ' many' : ''}` }, ...issue.shots.map((name, n) =>
-        el('a', { className: 'shot', href: shotUrl(name), target: '_blank', rel: 'noopener' },
-          el('img', { src: shotUrl(name), alt: `Screenshot ${n + 1} of ${issue.shots.length} for #${issue.number}`, loading: 'lazy' })))) : null,
-      el('p', { className: 'meta' }, `${issue.reporter || 'Anonymous'} · `, timeEl(issue.createdAt), fixedBy),
-      device ? el('p', { className: 'meta device' }, device) : null,
-      !admin && issue.status === 'check' ? verifyBar(issue, token, onChange) : null,
-      admin ? triage(issue, token, onChange, onError) : null,
-      thread(issue, token, onChange, admin ? 'admin' : 'tester')),
-    el('div', { className: 'row-actions' }, end, remove));
+      pageLink(issue),
+      shotsOf(issue, token),
+      el('p', { className: 'meta' }, el('span', {}, issue.reporter || 'Anonymous'), timeEl(issue.createdAt), closedBy(issue) ? el('span', {}, closedBy(issue)) : null),
+      issue.status === 'check' ? verifyBar(issue, token, onChange) : null,
+      thread(issue, token, onChange, 'tester')),
+    el('div', { className: 'row-actions' }, el('span', { className: `state ${issue.status}` }, icon(closed || issue.status === 'check' ? 'check' : 'circle'), STATUS[issue.status])));
   return li;
 }
 
 // Report list with search, type and status filters. `filter` ({ q, type, status }) is owned by the page.
-function problemList(issues, token, { filter, onFilter, emptyText, tools, bulkBar, ...rowOptions }) {
+// `scope` narrows the pool first (the admin's "needs you" counts); `row` draws one report; `listClass` styles the list.
+function problemList(issues, token, { filter, onFilter, emptyText, tools, bulkBar, scope, row, listClass = 'snags' }) {
+  const pool = scope ? issues.filter(scope) : issues;
   const q = filter.q.trim().toLowerCase();
-  const found = q ? issues.filter((i) => `#${i.number} ${i.title} ${i.details} ${i.reporter} ${i.page}`.toLowerCase().includes(q)) : issues;
+  const found = q ? pool.filter((i) => `#${i.number} ${i.title} ${i.details} ${i.reporter} ${i.page}`.toLowerCase().includes(q)) : pool;
   const byType = { all: found, bug: found.filter((i) => !isFeature(i)), feature: found.filter(isFeature) };
   const typed = byType[filter.type];
   const byStatus = { all: typed, open: typed.filter((i) => !isClosed(i)), closed: typed.filter(isClosed) };
@@ -666,7 +804,7 @@ function problemList(issues, token, { filter, onFilter, emptyText, tools, bulkBa
       chips('status', 'Status', [['all', 'All', typed.length], ['open', 'Open', byStatus.open.length], ['closed', 'Closed', byStatus.closed.length]])),
     bulkBar && bulkBar(shown),
     !issues.length ? empty('Nothing reported yet', emptyText)
-      : shown.length ? el('ul', { className: 'snags' }, ...shown.map((i) => snagRow(i, token, rowOptions)))
+      : shown.length ? el('ul', { className: listClass }, ...shown.map(row))
       : empty('Nothing here', q ? `No reports match “${filter.q}”.` : 'No reports match these filters.'),
   ].filter(Boolean);
 }
@@ -798,7 +936,7 @@ async function reporterView() {
   const preview = el('div', { className: 'preview' });
   const error = el('p', { className: 'error', role: 'alert' });
   const notice = el('p', { className: 'notice', role: 'status' });
-  const submit = el('button', { type: 'submit', className: 'btn wide' }, icon('send'), 'Publish problem');
+  const submit = el('button', { type: 'submit', className: 'btn wide' }, icon('send'), 'Send report');
   const formTitle = el('h2', {}, 'Report a problem');
   const filter = { q: '', type: 'all', status: 'all' };
   // Problem or feature request: the switch rewrites the form's wording; the server stores the type.
@@ -812,7 +950,7 @@ async function reporterView() {
     titleLabel.querySelector('.label').textContent = feature ? 'What would you like?' : 'What went wrong?';
     title.placeholder = feature ? 'Let customers pay with Apple Pay' : 'The Pay button does nothing';
     details.placeholder = feature ? 'Why would it help? Where should it go?' : 'What page were you on? What did you tap or click? What did you expect?';
-    submit.lastChild.textContent = feature ? 'Send request' : 'Publish problem';
+    submit.lastChild.textContent = feature ? 'Send request' : 'Send report';
     const p = current();
     formTitle.textContent = `${feature ? 'Request a feature' : 'Report a problem'}${p && data.projects.length > 1 ? ` in ${p.name}` : ''}`;
   }
@@ -902,7 +1040,7 @@ async function reporterView() {
       onclick: () => { selected = x.token; notice.textContent = ''; render(); },
     }))));
     revealSelected(switcher.firstChild);
-    list.replaceChildren(...problemList(p.issues, p.token, { filter, onFilter: render, onChange: render, onError: (err) => { error.textContent = err.message; },
+    list.replaceChildren(...problemList(p.issues, p.token, { filter, onFilter: render, row: (i) => snagRow(i, p.token, { onChange: render }),
       emptyText: 'Problems and requests you send will appear here with their number.' }));
   }
 
@@ -938,7 +1076,6 @@ async function reporterView() {
   } }, formTitle, kindSwitch, titleLabel, detailsLabel, pageLabel, data.client ? null : reporterLabel, // client keys are signed with the client's name
     el('div', { className: 'field' }, el('span', { className: 'label' }, 'Screenshots'), el('span', { className: 'hint' }, 'Optional'), drop, preview),
     error, submit, notice);
-  notice.style.marginTop = '14px';
 
   show(header, el('main', { className: 'layout reporter-page' }, switcher, form, list));
   render();
@@ -961,9 +1098,34 @@ async function adminView() {
   let sel = { kind: 'project', id: workspaces[0] && workspaces[0].token };
   let editing = false;
   const filter = { q: '', type: 'all', status: 'all' };
+  filter.need = null; // one of the "needs you" counts, when pressed
   const bulk = { on: false, picked: new Set() }; // multi-select mode on the report list
+  let openId = null; // the report in the side pane (wide screens) or the drawer
+  let settingsOpen = null; // the key and agents section; null opens it only for a project with no reports
+  const hidden = new Set(); // deleted reports still inside their undo window
+  const live = (w) => w.issues.filter((i) => !hidden.has(i.id));
+  const wide = matchMedia('(min-width: 1240px)');
+  const pane = el('aside', { className: 'detail-pane', ariaLabel: 'Open report' });
+  const drawer = el('dialog', { className: 'drawer', ariaLabel: 'Report' });
+  drawer.onclose = () => { if (!wide.matches) { openId = null; render(); } };
+  drawer.onclick = (e) => { if (e.clientX < drawer.getBoundingClientRect().left) drawer.close(); }; // a click on the backdrop
+  wide.onchange = () => { if (wide.matches && drawer.open) drawer.close(); render(); };
+  // Re-sorting after a change glides rows to their new place where the browser can; behind the drawer there's nothing to see.
+  const moved = () => (document.startViewTransition && !drawer.open ? document.startViewTransition(render) : render());
 
-  // Every delete asks first and says what goes with it; none of them can be undone.
+  // When this admin last opened each project before this visit, for the "new since your last visit" count.
+  const seen = {};
+  function lastVisit(w) {
+    if (!(w.token in seen)) {
+      try {
+        seen[w.token] = Number(localStorage.getItem(`seen:${w.token}`)) || Date.now(); // first visit: nothing counts as new
+        localStorage.setItem(`seen:${w.token}`, Date.now());
+      } catch { seen[w.token] = Date.now(); }
+    }
+    return seen[w.token];
+  }
+
+  // Deleting a project or client asks first and says what goes with it; neither can be undone.
   async function destroy(question, url, afterDelete) {
     if (!confirm(question)) return;
     status.textContent = '';
@@ -980,10 +1142,10 @@ async function adminView() {
   const clientNav = el('ul', { className: 'ws-list' });
   const main = el('section', { ariaLabel: 'Details' });
   const status = el('p', { className: 'error', role: 'alert' });
-  status.style.marginBottom = '12px';
+  status.style.marginBottom = '16px';
   const project = () => sel.kind === 'project' && workspaces.find((w) => w.token === sel.id);
   const client = () => sel.kind === 'client' && clients.find((c) => c.id === sel.id);
-  const select = (kind, id) => { sel = { kind, id }; editing = false; bulk.on = false; bulk.picked.clear(); status.textContent = ''; render(); };
+  const select = (kind, id) => { sel = { kind, id }; editing = false; filter.need = openId = null; bulk.on = false; bulk.picked.clear(); status.textContent = ''; if (drawer.open) drawer.close(); render(); };
   const showError = (err) => { status.textContent = err.status === 401 ? 'You’ve been signed out. Reload to sign in again.' : err.message; };
 
   function createForm(summary, fields, button, submitTo) {
@@ -1023,25 +1185,42 @@ async function adminView() {
     sel = { kind: 'client', id: created.id };
   });
 
-  async function toggle(issue, box, li) {
+  async function toggle(issue, box, li, w) {
     const done = box.checked;
-    const was = issue.status;
     li.classList.toggle('done', done);
     li.classList.remove('peeled', 'stuck');
     void li.offsetWidth; // restart the animation if toggled twice quickly
     li.classList.add(done ? 'peeled' : 'stuck');
     status.textContent = '';
     try {
-      Object.assign(issue, await api(`/api/workspaces/${sel.id}/issues/${issue.id}`, 'PATCH', { status: done ? 'fixed' : 'open' }));
-      renderNav();
-      li.querySelectorAll('.mini-select')[0].value = issue.status;
-      if (!['open', 'fixed'].includes(was)) setTimeout(render, 420); // drop the old status pill once the glitch has played
+      Object.assign(issue, await api(`/api/workspaces/${w.token}/issues/${issue.id}`, 'PATCH', { status: done ? 'fixed' : 'open' }));
+      setTimeout(moved, 260); // let the glitch play, then move the row to where it now sorts
     } catch (err) {
       box.checked = !done;
       li.classList.toggle('done', !done);
       li.classList.remove('peeled', 'stuck');
       showError(err);
     }
+  }
+
+  // Deleted reports vanish at once; the real delete waits out the Undo toast.
+  function deleteReports(w, list) {
+    list.forEach((i) => { hidden.add(i.id); bulk.picked.delete(i.id); });
+    if (list.some((i) => i.id === openId)) { openId = null; if (drawer.open) drawer.close(); }
+    render();
+    const reveal = () => list.forEach((i) => hidden.delete(i.id));
+    undoToast(list.length === 1 ? `Deleted #${list[0].number}` : `Deleted ${list.length} reports`, {
+      undo: () => { reveal(); render(); },
+      commit: async () => {
+        // keepalive lets the deletes finish when the commit runs because the page is closing
+        const results = await Promise.allSettled(list.map((i) => fetch(`/api/workspaces/${w.token}/issues/${i.id}`, { method: 'DELETE', keepalive: true })
+          .then((r) => { if (!r.ok) throw new Error(r.status); })));
+        reveal();
+        const failed = results.filter((r) => r.status === 'rejected').length;
+        await refresh().catch(() => {});
+        if (failed) status.textContent = `${failed} report${failed === 1 ? '' : 's'} couldn’t be deleted. Try again.`;
+      },
+    });
   }
 
   // One change for every selected report; a failure leaves them all as they were.
@@ -1065,7 +1244,7 @@ async function adminView() {
       return select;
     };
     const allPicked = shown.length && picked.length === shown.length;
-    return el('div', { className: 'bulk-bar sheet', role: 'toolbar', ariaLabel: 'Change selected reports' },
+    return el('div', { className: 'bulk-bar', role: 'toolbar', ariaLabel: 'Change selected reports' },
       el('strong', { className: 'bulk-count', role: 'status' }, `${picked.length} selected`),
       el('button', { type: 'button', className: 'btn quiet small', onclick: () => {
         shown.forEach((i) => (allPicked ? bulk.picked.delete(i.id) : bulk.picked.add(i.id)));
@@ -1073,14 +1252,79 @@ async function adminView() {
       } }, allPicked ? 'Select none' : `Select all ${shown.length}`),
       menu('Set status…', STATUS, (status) => bulkChange(w, { status })),
       menu('Set priority…', PRIORITY, (priority) => bulkChange(w, { priority })),
-      el('button', { type: 'button', className: 'btn danger small', disabled: !picked.length, onclick: async () => {
-        if (!confirm(`Delete ${picked.length} report${picked.length === 1 ? '' : 's'}?\n\nTheir screenshots and comments are deleted too. This can't be undone.`)) return;
-        const results = await Promise.allSettled(picked.map((i) => api(`/api/workspaces/${w.token}/issues/${i.id}`, 'DELETE')));
-        const failed = results.filter((r) => r.status === 'rejected').length;
-        bulk.picked.clear();
-        await refresh().catch(() => {});
-        if (failed) status.textContent = `${failed} report${failed === 1 ? '' : 's'} couldn’t be deleted. Try again.`;
-      } }, icon('trash'), 'Delete'));
+      el('button', { type: 'button', className: 'btn danger small', disabled: !picked.length, onclick: () => deleteReports(w, picked) }, icon('trash'), 'Delete'));
+  }
+
+  // The four things worth looking at first. Each count filters the list; pressing it again clears that.
+  function needsStrip(w, issues) {
+    const since = lastVisit(w);
+    const needs = [
+      ['urgent', 'Urgent and open', (i) => i.priority === 'urgent' && !isClosed(i)],
+      ['new', 'New since your last visit', (i) => i.createdAt > since],
+      ['needs-info', 'Waiting for more info', (i) => i.status === 'needs-info'],
+      ['check', 'Waiting for a tester to check', (i) => i.status === 'check'],
+    ];
+    const strip = el('div', { className: 'needs', role: 'group', ariaLabel: 'What needs you' }, ...needs.map(([key, label, test]) => {
+      const n = issues.filter(test).length;
+      const b = el('button', { type: 'button', className: `need ${key}${n ? '' : ' none'}`, onclick: () => { filter.need = filter.need === key ? null : key; render(); } },
+        el('span', { className: 'need-n' }, String(n)), label);
+      b.setAttribute('aria-pressed', filter.need === key);
+      return b;
+    }));
+    return [strip, needs.find(([key]) => key === filter.need)?.[2]];
+  }
+
+  // One line per report: open it to see everything else.
+  function briefRow(issue, w) {
+    const li = el('li', { className: rowClass('brief', issue) + (issue.id === openId ? ' selected' : '') });
+    li.style.viewTransitionName = `r-${issue.id}`;
+    const count = (iconName, n, what) => n ? el('span', { className: 'count' }, icon(iconName), String(n), el('span', { className: 'sr-only' }, ` ${what}`)) : null;
+    const open = el('button', { type: 'button', className: 'brief-main', onclick: () => openReport(issue.id) },
+      numberTag(issue),
+      el('span', { className: 'brief-text' },
+        el('span', { className: 'brief-title' }, issue.title),
+        el('span', { className: 'brief-meta' },
+          isFeature(issue) ? el('span', { className: 'kind', ariaHidden: 'true' }, icon('bulb'), 'Feature') : null,
+          issue.priority !== 'normal' ? el('span', { className: `prio ${issue.priority}` }, PRIORITY[issue.priority]) : null,
+          !['open', 'fixed'].includes(issue.status) ? el('span', { className: `pill ${issue.status}` }, STATUS[issue.status]) : null,
+          el('span', {}, issue.reporter || 'Anonymous'), timeEl(issue.createdAt),
+          count('image', issue.shots.length, 'screenshots'), count('chat', issue.comments.length, 'comments'))));
+    open.setAttribute('aria-current', issue.id === openId);
+    const box = el('input', { type: 'checkbox', className: 'peel', checked: issue.status === 'fixed', onchange: () => toggle(issue, box, li, w) });
+    box.setAttribute('aria-label', `Mark #${issue.number} “${issue.title}” as fixed`);
+    if (bulk.on) {
+      const pick = el('input', { type: 'checkbox', className: 'pick', checked: bulk.picked.has(issue.id), onchange: () => { if (pick.checked) bulk.picked.add(issue.id); else bulk.picked.delete(issue.id); render(); } });
+      pick.setAttribute('aria-label', `Select #${issue.number} “${issue.title}”`);
+      li.append(el('label', { className: 'pick-wrap' }, pick));
+    }
+    li.append(open, el('label', { className: 'peel-wrap' }, box, 'Fixed'));
+    return li;
+  }
+
+  function openReport(id) {
+    openId = id;
+    if (!wide.matches && !drawer.open) drawer.showModal(); // open first, so render() fills it
+    render();
+  }
+
+  // Everything about one report: triage first, then what the tester sent, their device, and the conversation.
+  function detailView(issue, w) {
+    const c = issue.context || {};
+    const facts = [['Reported by', issue.reporter || 'Anonymous'], ['When', timeEl(issue.createdAt)], [issue.status === 'wont-fix' ? 'Closed by' : 'Fixed by', closedBy(issue) && issue.doneBy],
+      ['Browser', c.browser], ['System', c.os], ['Screen', c.screen], ['Window', c.viewport], ['Language', c.language], ['Time zone', c.timeZone]].filter(([, v]) => v);
+    const tools = triage(issue, w.token, moved, showError);
+    tools.append(el('button', { type: 'button', className: 'btn danger small', onclick: () => deleteReports(w, [issue]) }, icon('trash'), 'Delete'));
+    threads.open.add(issue.id);
+    return el('article', { className: rowClass('detail', issue) },
+      el('div', { className: 'detail-head' }, numberTag(issue), el('h2', {}, issue.title),
+        wide.matches ? null : el('button', { type: 'button', className: 'icon-btn', ariaLabel: 'Close', onclick: () => drawer.close() }, icon('x'))),
+      isFeature(issue) ? el('div', { className: 'badges' }, el('span', { className: 'kind', ariaHidden: 'true' }, icon('bulb'), 'Feature request')) : null,
+      tools,
+      issue.details ? el('p', { className: 'details' }, issue.details) : null,
+      pageLink(issue),
+      shotsOf(issue, w.token),
+      el('dl', { className: 'facts' }, ...facts.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])),
+      el('section', { className: 'discussion' }, thread(issue, w.token, () => { renderNav(); render(); }, 'admin')));
   }
 
   // CSV of the project's reports. Cells starting with = + - @ are prefixed so spreadsheets don't run them as formulas.
@@ -1091,7 +1335,7 @@ async function adminView() {
       return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     };
     const head = ['Number', 'Type', 'Status', 'Priority', 'Title', 'Details', 'Page', 'Reporter', 'Reported', 'Fixed or closed by', 'Browser', 'OS', 'Screen', 'Screenshots', 'Comments'];
-    const rows = [...w.issues].sort((a, b) => a.number - b.number).map((i) => [i.number, isFeature(i) ? 'Feature request' : 'Bug', STATUS[i.status], PRIORITY[i.priority],
+    const rows = live(w).sort((a, b) => a.number - b.number).map((i) => [i.number, isFeature(i) ? 'Feature request' : 'Bug', STATUS[i.status], PRIORITY[i.priority],
       i.title, i.details, i.page, i.reporter, new Date(i.createdAt).toISOString(), i.doneBy, i.context?.browser, i.context?.os, i.context?.screen, i.shots.length, i.comments.length]);
     const csv = [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n');
     const a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' })), download: `${w.name.replace(/[^\w-]+/g, '-')}-reports.csv` });
@@ -1101,7 +1345,7 @@ async function adminView() {
 
   function renderNav() {
     projectNav.replaceChildren(...workspaces.map((w) => navButton({
-      name: w.name, sub: w.envName, count: openCount(w.issues), current: sel.kind === 'project' && sel.id === w.token,
+      name: w.name, sub: w.envName, count: openCount(live(w)), current: sel.kind === 'project' && sel.id === w.token,
       onclick: () => select('project', w.token),
     })));
     clientNav.replaceChildren(...(clients.length ? clients.map((c) => navButton({
@@ -1211,29 +1455,40 @@ async function adminView() {
   }
 
   function renderProject(w) {
+    const issues = live(w);
     const head = editing ? projectEditForm(w) : el('div', { className: 'ws-head' },
       el('div', { className: 'head-row' }, el('h1', {}, w.name),
         el('button', { type: 'button', className: 'btn quiet small', onclick: () => { editing = true; render(); } }, icon('edit'), 'Edit')),
       el('div', { className: 'env-row' }, el('span', { className: 'chip' }, w.envName), envLink(w)));
-    main.replaceChildren(head,
-      keyPanel(w, {
-        label: 'Project key', who: w.name, regenUrl: `/api/workspaces/${w.token}/key`,
-        hint: `Testers enter this at ${location.host} to report problems in this project.`,
-        invite: () => `Please report problems with ${w.name} at ${location.origin}\nKey: ${w.reporterKey}`,
-      }),
-      agentPanel(w),
-      status,
-      ...problemList(w.issues, w.token, {
-        filter, onFilter: render, onToggle: toggle, admin: true, onChange: () => { renderNav(); render(); }, onError: showError,
-        onDelete: (i) => destroy(`Delete #${i.number} “${i.title}”?\n\nIts screenshots and comments are deleted too. This can't be undone.`, `/api/workspaces/${w.token}/issues/${i.id}`),
-        emptyText: 'Send the project key to your testers. New reports show up here, urgent first, then newest.',
-        pick: bulk.on && { picked: bulk.picked, onPick: (i, on) => { if (on) bulk.picked.add(i.id); else bulk.picked.delete(i.id); render(); } },
-        bulkBar: (shown) => bulkBar(w, shown),
-        tools: [
-          el('button', { type: 'button', className: 'btn quiet small', ariaPressed: String(bulk.on), onclick: () => { bulk.on = !bulk.on; bulk.picked.clear(); render(); } }, icon('select'), bulk.on ? 'Done' : 'Select'),
-          el('button', { type: 'button', className: 'btn quiet small', onclick: () => exportCsv(w) }, icon('download'), 'Export CSV'),
-        ],
-      }));
+    const settings = el('details', { className: 'sheet settings', open: settingsOpen ?? !issues.length },
+      el('summary', {}, icon('key'), 'Project key and AI agents', el('span', { className: 'hint' }, w.reporterKey), el('span', { className: 'chev' }, icon('chev'))),
+      el('div', { className: 'settings-body' },
+        keyPanel(w, {
+          label: 'Project key', who: w.name, regenUrl: `/api/workspaces/${w.token}/key`,
+          hint: `Testers enter this at ${location.host} to report problems in this project.`,
+          invite: () => `Please report problems with ${w.name} at ${location.origin}\nKey: ${w.reporterKey}`,
+        }),
+        agentPanel(w)));
+    settings.ontoggle = () => { settingsOpen = settings.open; };
+    const [strip, scope] = issues.length ? needsStrip(w, issues) : [];
+    const list = problemList(issues, w.token, {
+      filter, onFilter: render, scope, listClass: 'briefs', row: (i) => briefRow(i, w),
+      emptyText: 'Send the project key to your testers. New reports show up here, urgent first, then newest.',
+      bulkBar: (shown) => bulkBar(w, shown),
+      tools: [
+        el('button', { type: 'button', className: 'btn quiet small', ariaPressed: String(bulk.on), onclick: () => { bulk.on = !bulk.on; bulk.picked.clear(); render(); } }, icon('select'), bulk.on ? 'Done' : 'Select'),
+        el('button', { type: 'button', className: 'btn quiet small', onclick: () => exportCsv(w) }, icon('download'), 'Export CSV'),
+      ],
+    });
+    const opened = issues.find((i) => i.id === openId);
+    if (wide.matches) {
+      pane.replaceChildren(opened ? detailView(opened, w) : el('div', { className: 'detail-empty' }, el('strong', {}, 'No report open'), 'Pick one from the list to see its screenshots, device and comments.'));
+    } else if (drawer.open) {
+      if (opened) drawer.replaceChildren(detailView(opened, w));
+      else drawer.close();
+    }
+    main.replaceChildren(head, settings, status, strip,
+      issues.length ? el('div', { className: 'workbench' }, el('div', { className: 'workbench-list' }, ...list), pane) : el('div', {}, ...list));
   }
 
   function renderClient(c) {
@@ -1301,7 +1556,8 @@ async function adminView() {
     el('main', { className: 'layout admin-page' },
       el('nav', { ariaLabel: 'Projects and clients' }, group('Projects', projectNav), group('Clients', clientNav)),
       el('div', { className: 'rail-forms' }, newProject, newClient),
-      main));
+      main),
+    drawer);
   render();
   // Don't refresh under someone's unsaved edits.
   onFocusRefresh(() => (editing || sel.kind === 'client' || document.activeElement?.closest('.comment-form') ? Promise.resolve() : refresh()));
