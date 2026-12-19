@@ -7,7 +7,8 @@ colors:
   red-deep: "#d1121f"
   red-deep-hover: "#b30f1b"
   fixed-green: "#3ddc84"
-  band-black: "#000000"
+  amber: "#ffc861"
+  band-black: "#030304"
   wall: "#0b0b0c"
   field-well: "#0f0f11"
   sheet: "#151517"
@@ -20,7 +21,7 @@ colors:
   ink-2: "#a6a6ad"
   ink-body: "#d4d4d8"
   ink: "#f2f2f3"
-  white: "#ffffff"
+  white: "#fbfbfc"
 typography:
   display:
     fontFamily: "Segoe UI Variable Text, Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif"
@@ -77,7 +78,7 @@ rounded:
   thumb: "6px"
   input: "7px"
   control: "8px"
-  sheet: "10px"
+  sheet: "12px"
   pill: "99px"
 spacing:
   xxs: "4px"
@@ -163,8 +164,8 @@ Type is the platform system stack throughout (a project constraint: single-file,
 - Near-black wall, charcoal sheets, one red, green only for fixed.
 - The error-code tag is the signature object: red block, black monospace number, RGB-split edges.
 - Glitch motion: stepped slice-and-offset, 360-380 ms on objects, about 300 ms per 5 s cycle on the wordmark; all of it off under reduced motion.
-- Flat surfaces separated by 1px hairlines plus one soft ambient shadow on sheets.
-- Standard controls, gently rounded (7-10px), no decorative ornament.
+- True-black flat: surfaces separated by steps in lightness, no hairlines and no shadows at rest.
+- Standard controls, gently rounded (8-12px), no decorative ornament.
 
 ## Colors
 
@@ -176,6 +177,7 @@ A black-and-signal-red error palette: neutrals step up from pure black through c
 - **Deep Red** (red-deep): primary button fill; white label on it measures 5.5:1. Hover deepens to Deep Red Hover (red-deep-hover); white on it measures 7.0:1.
 
 ### Secondary
+- **Amber** (amber): only the "Needs info" status.
 - **Fixed Green** (fixed-green): only the fixed state. Checked "Fixed" checkbox fill, "Fixed" status label, the success notice after publishing. 10.2:1 on sheet.
 
 ### Neutral
@@ -184,7 +186,7 @@ A black-and-signal-red error palette: neutrals step up from pure black through c
 - **Field Well** (field-well): inside text inputs, textareas and the unchecked checkbox, a step darker than the sheet so fields read as recessed.
 - **Sheet** (sheet): cards: report form, problem list, new-workspace form, share box, sign-in, empty states, current rail item.
 - **Raised** (raised) / **Raised Hover** (raised-hover): quiet and on-band button fills.
-- **Line** (line): 1px hairlines: sheet borders, row dividers, header divider, thumbnail borders.
+- **Line** (line): edges of disabled controls only; surfaces carry no lines.
 - **Quiet Edge** (quiet-edge): quiet-button border and scrollbar thumb.
 - **Field Edge** (field-edge): input borders (3.8:1 against the well), drop-zone dashes, dashed outline of a fixed tag; quiet-button hover border.
 - **Control Edge** (control-edge): checkbox border (5.3:1 on sheet) and placeholder text (5.6:1 on the well).
@@ -234,23 +236,23 @@ Centered column, max 1160px, 24px side padding, used by both the header band and
 
 **At 560px and below:** page padding tightens to 20px / 14px / 56px; form padding to 18px. Problem rows become two rows: tag and status share the first line, title and details take the full width below (row padding 16px). The share box wraps and its Copy button goes full width.
 
-Spacing rhythm is 4px-based but uneven in practice: 8, 12, 16 and 20px for internal gaps; 18px between fields; 22px form padding; 28px between major regions.
+Spacing is on a 4px grid: 4, 8, 12, 16, 20, 24 and 32px. Fields sit 20px apart, sheets pad 20-24px, major regions 24-32px apart. The admin page is a workbench: project rail, then the report list beside the open report (a side pane from 1240px, a right-hand drawer below that, full width on phones).
 
 ## Elevation & Depth
 
-Mostly flat tonal layering: band (pure black) sits above wall (near-black), sheets are one step lighter with a 1px hairline, fields are recessed one step darker than the sheet. A single soft ambient shadow lifts sheets off the wall; nothing else casts a shadow.
+True-black flat. Surfaces are told apart by lightness alone: band (Band Black) over wall, then sheet, raised, raised-hover, each one step lighter; fields recess to the well. No borders on surfaces and no shadows at rest; lists are filled rows 4px apart, not hairline-divided sheets. Text fields keep their 1px Field Edge border because they are controls.
 
 ### Shadow Vocabulary
-- **Sheet lift** (`box-shadow: 0 14px 34px -18px rgb(0 0 0 / .9)`): every sheet and the problem list. Ambient, not structural; the hairline does the edge work.
-- **Focus halo** (`box-shadow: 0 0 0 3px rgb(255 42 58 / .25)`): text fields on keyboard focus, with the border turning Signal Red.
-- **RGB split** (`box-shadow: -2px 0 0 rgb(255 255 255 / .55), 2px 0 0 #7a0710`): only on the error-code tag's red block. This is chromatic aberration, the glitch world's native device, not a drop shadow.
+- **Toast float** (`0 16px 40px -12px`): only the Undo toast, the one thing that truly floats.
+- **Focus halo** (`0 0 0 3px` red at 28%): text fields on keyboard focus, appearing instantly.
+- **RGB split** on the error-code tag's red block: chromatic aberration, the glitch world's native device, not a drop shadow.
 
 ### Named Rules
-**The One Lift Rule.** Sheets get the one ambient shadow. Buttons, chips, rows and rail items stay flat; state is shown by fill and border, never by elevation.
+**The Lightness Rule.** Elevation is a step in tone, never a line or a shadow. Selected and active things go one step lighter, or carry a 3px red bar at their left edge.
 
 ## Shapes
 
-Gently rounded rectangles throughout, radius growing with size: 3px on error-code tags, 6px on thumbnails and the checkbox, 7px on text fields, 8px on buttons, drop zone and rail items, 10px on sheets. Chips are full pills (99px). Borders are 1px hairlines; dashed 1.5px strokes mark "something can go here" (drop zone) or "something was here" (fixed tag, zero-count tag). The sign-in sheet carries a 3px Signal Red top edge, echoing the band's 2px red hairline.
+Gently rounded rectangles throughout, radius growing with size: 3px on error-code tags, 6px on thumbnails and the checkbox, 7px on text fields, 8px on buttons, drop zone and rail items, 12px on sheets, rows and panels. Chips are full pills (99px). Surfaces carry no borders; dashed 1.5px strokes mark "something can go here" (drop zone) or "something was here" (fixed tag, zero-count tag). The sign-in sheet carries a 3px Signal Red top edge, echoing the band's 2px red hairline.
 
 The logo mark is a 36px red rounded square (7px radius in a 40px box) with a black ring split horizontally and offset 4px (the glitched "0"), plus two black 10x3 shards cut into its left and right edges.
 
@@ -288,9 +290,13 @@ Mark plus "Error404" wordmark with "404" in Signal Red. Large variant (sign-in):
 Screenshot target: 1.5px dashed Field Edge border, 8px radius, a recessed near-black fill, centered image icon, bold Ink line and 14px Ink 2 instruction. Hover or drag-over turns the border Signal Red and the fill a dark red-black. Keyboard focus gets the standard red focus ring. A 96x64 preview thumbnail (6px radius, Line border) with a small quiet Remove button appears after.
 
 ### Problem List (signature)
-One sheet holding rows separated by 1px Line hairlines. Row grid: 64px tag column, text, then status at the end; 16px gap, 18px 20px padding. Title 16px 650; details in Body Ink, capped at 68ch, pre-wrapped; optional screenshot up to 360x200 with 6px radius; meta line 13px Ink 2 ("Reporter · time · fixed by"). Open items list first, newest first.
-- **Done row:** title in Ink 2 with a 1.5px strike-through, details in Ink 2, the tag empties to a dashed outline.
-- **Status (tester side):** 13px 700 with icon, Red Text "Open" or Fixed Green "Fixed".
+Filled Sheet rows 4px apart, 12px radius, no dividers. Open items first, then urgent first, then newest.
+- **Tester row:** 64px tag column, the whole report (title 16px 650, details in Body Ink capped at 68ch, page link, screenshots, meta), the fix check and the comments; status at the top right.
+- **Admin row (brief):** tag, a two-line title, one meta line (kind, priority, status pill, reporter, time, screenshot and comment counts), and the Fixed checkbox. Urgent rows carry a 3px red bar at the left; the open row goes one step lighter with a Signal Red bar.
+- **Open report:** tag and title, a well holding the status and priority pickers and Delete, then details, page link, screenshots, a two-column fact list (reporter, time, device), and the comments.
+- **Needs you:** four counts above the list (urgent and open, new since your last visit, waiting for more info, waiting for a tester to check); each one filters the list.
+- **Done row:** title in Ink 2 with a 1.5px strike-through, the tag empties to a dashed outline.
+- **Status pills:** Amber for "Needs info", Fixed Green for "Fixed, please check", outlined; one status mark per row.
 
 ### Error-Code Tag (signature)
 Red block with the issue number in black monospace: min 56px wide, 28px tall, 3px radius, RGB-split edges (white left, dark red right).
@@ -308,12 +314,15 @@ A 13px 700 Ink 2 heading, then full-width rail buttons (10px 12px padding, 8px r
 Centered 400px sheet with a 3px Signal Red top edge; large logo as the page heading, Ink 2 lede, key field with a quiet Show/Hide toggle in a row, wide primary Sign in button, 13px Ink 2 footnote.
 
 ### Motion
-- **Wordmark glitch:** two text layers (Signal Red and white at 85%) flash in on stepped keyframes for roughly the last 6-10% of a 5s loop, each showing a horizontal slice offset 2-4px. Hovering the logo speeds the loop to .6s.
-- **Glitch in:** when a report lands or a fixed item is reopened, the tag's red block slices in over 360ms, `steps(4, end)`.
-- **Glitch out:** when marked fixed, the red block slices and offsets away over 380ms, `steps(4, end)`, ending invisible.
-- **Landed flash:** a freshly published row fades from a 12% red tint over 1600ms.
-- **State transitions:** 160ms, `cubic-bezier(.23, 1, .32, 1)`; buttons press to .97, checkbox to .9.
-- **Reduced motion:** every glitch, the landed flash, and button/checkbox/drop-zone transitions are switched off.
+Tokens: `--ease-out` (.23, 1, .32, 1), `--ease-in-out` (.77, 0, .175, 1), `--ease-drawer` (.32, .72, 0, 1); 160ms micro, 220ms short, 320ms drawer.
+- **Wordmark glitch:** plays once 300ms after load and loops while the logo is hovered (pointer devices only). Never idles.
+- **Glitch in / out:** the tag's red block slices in over 260ms or away over 240ms, `steps(4, end)`, when a report lands, is reopened or is marked fixed.
+- **Re-sort:** after a status or priority change the rows glide to their new places with a view transition, 220ms ease-in-out. Filtering and search stay instant.
+- **Entrances:** thumbnails (scale .96), the bulk bar (8px down) and the sent notice (4px up) fade in over 220ms with `@starting-style`.
+- **Drawer:** slides in from the right over 320ms on the drawer curve, the scrim fading with it.
+- **Undo toast:** rises from the bottom edge over 400ms `ease` and leaves the same way in 200ms.
+- **Press:** every button, chip, tab, rail item and count scales to .97 over 160ms; the checkbox to .9. Focus rings appear instantly.
+- **Reduced motion:** glitches, press scales and the re-sort glide are off; the drawer, toast, bulk bar and thumbnails only fade.
 
 ### Browser Surfaces
 Dark color scheme; selection is Signal Red at 42% with white text; caret is Signal Red; scrollbar thumb Quiet Edge on a Wall track; global focus ring is 2px solid Red Text at 2px offset (fields swap it for the red border plus halo); link underline offset 3px.
@@ -325,12 +334,12 @@ Dark color scheme; selection is Signal Red at 42% with white text; caret is Sign
 - **Do** use Red Text, not Signal Red, for any red text at body or label size.
 - **Do** show each problem as a red error-code tag with a monospace number, and turn it into a dashed outline when it is fixed.
 - **Do** use the glitch (stepped slice-and-offset, 360-380ms, `steps(4, end)`) only for an object arriving, leaving, or the wordmark's idle flicker, and switch it off under `prefers-reduced-motion`.
-- **Do** keep sheets at 10px radius with a 1px Line border and the single Sheet lift shadow.
-- **Do** gate hover styles behind `(hover: hover)` and give every control the 2px Red Text focus ring.
+- **Do** separate surfaces by a step in lightness: no borders on sheets or rows and no shadows at rest.
+- **Do** take every colour from a token, and gate hover styles behind `(hover: hover) and (pointer: fine)` and give every control the 2px Red Text focus ring.
 
 ### Don't:
-- **Don't** use green for anything but the fixed state and the publish-success notice.
-- **Don't** introduce coloured status pills or a grey ticket table; open versus fixed is told by the red tag versus the dashed outline.
-- **Don't** put shadows on buttons, chips, rows or rail items; only sheets lift.
+- **Don't** use green for anything but fixed states and the sent notice, or amber for anything but waiting for more info.
+- **Don't** let a row carry more than one status mark; open versus fixed is still told by the red tag versus the dashed outline.
+- **Don't** put shadows on anything at rest; only the Undo toast floats.
 - **Don't** use the monospace face outside error-code tags.
 - **Don't** let a glitch run continuously or longer than about 400ms on content; the wordmark flicker is the only loop.
